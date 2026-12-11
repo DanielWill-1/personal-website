@@ -1,791 +1,758 @@
 <!DOCTYPE html>
-<html class="dark scroll-smooth" lang="en">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Daniel Willson Velladurai — AI Researcher</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<script>
-  tailwind.config = {
-    darkMode: "class",
-    theme: {
-      extend: {
-        colors: {
-          bg: "#121417",
-          "bg-card": "#1a1f2b",
-          "bg-card-hover": "#1f2532",
-          accent: "#4f8cff",
-          "accent-hover": "#6ba1ff",
-          "text-primary": "#e8eaed",
-          "text-secondary": "#9aa0ab",
-          "text-muted": "#5f6774",
-          border: "rgba(255,255,255,0.07)",
-          "border-hover": "rgba(255,255,255,0.12)",
-        },
-        fontFamily: {
-          heading: ["Space Grotesk", "sans-serif"],
-          body: ["Inter", "sans-serif"],
-        },
-        maxWidth: {
-          content: "1200px",
-        },
-      },
-    },
-  }
-</script>
-<style>
-  html { scroll-behavior: smooth; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f6f9">   <!-- colours the phone's browser bar; kept in step with the theme by script -->
+  <title>Daniel Willson Velladurai, medical AI researcher</title>
+  <meta name="description" content="AI researcher building explainable, multimodal AI for medical imaging. Published in Scientific Reports (Nature Portfolio).">
+  <meta property="og:title" content="Daniel Willson Velladurai">
+  <meta property="og:description" content="AI researcher building explainable, multimodal AI for medical imaging.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231d1938'/%3E%3Cpath d='M5 16h20m-5-5 6 5-6 5' fill='none' stroke='%23ff7dab' stroke-width='2.6'/%3E%3C/svg%3E">
 
-  .fade-up {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
-  }
-  .fade-up.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .fade-in {
-    opacity: 0;
-    transition: opacity 0.4s ease-out;
-  }
-  .fade-in.visible {
-    opacity: 1;
-  }
+  <!-- Apply the visitor's saved theme before the page paints (prevents a flash) -->
+  <script>
+    (function () {
+      var root = document.documentElement, saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      root.dataset.theme = saved === 'dark' ? 'dark' : 'light';   // light unless the visitor chose dark
+      document.querySelector('meta[name=theme-color]').content = saved === 'dark' ? '#121020' : '#f6f6f9';
+      root.classList.add('js');
+    })();
+  </script>
 
-  .stagger-1 { transition-delay: 0ms; }
-  .stagger-2 { transition-delay: 100ms; }
-  .stagger-3 { transition-delay: 200ms; }
-  .stagger-4 { transition-delay: 300ms; }
-
-  ::selection { background: rgba(79,140,255,0.3); color: #e8eaed; }
-
-  .nav-link {
-    position: relative;
-    font-size: 14px;
-    font-weight: 500;
-    color: #9aa0ab;
-    transition: color 0.2s ease;
-  }
-  .nav-link:hover { color: #e8eaed; }
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    bottom: -4px;
-    left: 0;
-    width: 0;
-    height: 1.5px;
-    background: #4f8cff;
-    transition: width 0.25s ease;
-  }
-  .nav-link:hover::after { width: 100%; }
-</style>
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-bg text-text-primary font-body antialiased">
-<!-- Navigation -->
-<nav class="fixed top-0 left-0 right-0 z-50 bg-bg/85 backdrop-blur-lg border-b border-border">
-  <div class="max-w-content mx-auto px-6 h-16 flex items-center justify-between">
-    <a href="#hero" class="font-heading font-semibold text-lg tracking-tight text-text-primary">Daniel Velladurai</a>
-    <div class="hidden md:flex items-center gap-8">
-      <a href="#research" class="nav-link">Research</a>
-      <a href="#about" class="nav-link">About</a>
-      <a href="#projects" class="nav-link">Projects</a>
-      <a href="#featured-research" class="nav-link">Featured Research</a>
-      <a href="#publications" class="nav-link">Publications</a>
-      <a href="#timeline" class="nav-link">Timeline</a>
-      <a href="#skills" class="nav-link">Skills</a>
-      <a href="#writing" class="nav-link">Writing</a>
-      <a href="#contact" class="nav-link">Contact</a>
-    </div>
-    <div class="hidden md:flex items-center gap-3">
-      <a href="Daniel's Resume.pdf" download class="px-4 py-2 text-sm font-medium text-text-primary border border-border rounded-lg hover:border-border-hover hover:bg-white/5 transition-all duration-200">CV</a>
-      <a href="#contact" class="px-4 py-2 text-sm font-medium bg-text-primary text-bg rounded-lg hover:bg-white transition-all duration-200">Get in Touch</a>
-    </div>
-    <button id="mobile-menu-btn" class="md:hidden text-text-primary p-1" aria-label="Toggle menu">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
-    </button>
-  </div>
-  <div id="mobile-menu" class="hidden md:hidden bg-bg border-t border-border px-6 py-4 flex flex-col gap-3">
-    <a href="#research" class="nav-link block py-1">Research</a>
-    <a href="#about" class="nav-link block py-1">About</a>
-    <a href="#projects" class="nav-link block py-1">Projects</a>
-    <a href="#featured-research" class="nav-link block py-1">Featured Research</a>
-    <a href="#publications" class="nav-link block py-1">Publications</a>
-    <a href="#timeline" class="nav-link block py-1">Timeline</a>
-    <a href="#skills" class="nav-link block py-1">Skills</a>
-    <a href="#writing" class="nav-link block py-1">Writing</a>
-    <a href="#contact" class="nav-link block py-1">Contact</a>
-    <div class="flex gap-3 pt-3">
-      <a href="Daniel's Resume.pdf" download class="px-4 py-2 text-sm font-medium text-text-primary border border-border rounded-lg flex-1 text-center">CV</a>
-      <a href="#contact" class="px-4 py-2 text-sm font-medium bg-text-primary text-bg rounded-lg flex-1 text-center">Get in Touch</a>
-    </div>
-  </div>
-</nav>
+<body id="top">
 
-<!-- Hero -->
-<section id="hero" class="pt-32 pb-24 md:pt-40 md:pb-32 px-6">
-  <div class="max-w-content mx-auto">
-    <div class="max-w-3xl">
-      <p class="text-accent font-medium text-sm tracking-widest uppercase mb-6 fade-up">AI Researcher &amp; Research Engineer</p>
-      <h1 class="font-heading text-4xl md:text-6xl font-bold tracking-tight leading-[1.1] mb-6 fade-up stagger-1">Daniel Willson Velladurai</h1>
-      <p class="text-text-secondary text-lg md:text-xl leading-relaxed max-w-2xl mb-10 fade-up stagger-2">Building multimodal medical AI systems for real-world healthcare applications.</p>
-      <div class="flex flex-wrap gap-3 mb-10 fade-up stagger-3">
-        <a href="#research" class="px-6 py-3 text-sm font-medium bg-accent text-white rounded-lg hover:bg-accent-hover transition-colors duration-200">View Research</a>
-        <a href="Daniel's Resume.pdf" download class="px-6 py-3 text-sm font-medium text-text-primary border border-border rounded-lg hover:border-border-hover hover:bg-white/5 transition-all duration-200">Download CV</a>
-        <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener noreferrer" class="px-6 py-3 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors duration-200">GitHub &#8599;</a>
-        <a href="https://scholar.google.com/citations?user=iRLOZa0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="px-6 py-3 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors duration-200">Google Scholar &#8599;</a>
-      </div>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 pt-8 border-t border-border fade-up stagger-4">
-        <div>
-          <p class="font-heading text-2xl md:text-3xl font-bold text-text-primary">7</p>
-          <p class="text-text-muted text-sm mt-1">Publications</p>
-        </div>
-        <div>
-          <p class="font-heading text-2xl md:text-3xl font-bold text-text-primary">10+</p>
-          <p class="text-text-muted text-sm mt-1">Projects</p>
-        </div>
-        <div>
-          <p class="font-heading text-2xl md:text-3xl font-bold text-text-primary">2025</p>
-          <p class="text-text-muted text-sm mt-1">Publishing Since</p>
-        </div>
-        <div>
-          <p class="font-heading text-2xl md:text-3xl font-bold text-text-primary">2023</p>
-          <p class="text-text-muted text-sm mt-1">AI Research Since</p>
-        </div>
-      </div>
+<!-- =====================================================================
+     ICONS  (defined once, reused with <use href="#i-name">)
+     ===================================================================== -->
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1Zm1.8 13.1H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></symbol>
+  <symbol id="i-scholar" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 0 10.5l4.9 3.3A8 8 0 0 1 12 9.6a8 8 0 0 1 7.1 4.2L24 10.5 12 2Zm0 9.2a6.4 6.4 0 1 0 0 12.8 6.4 6.4 0 0 0 0-12.8Z"/></symbol>
+  <symbol id="i-orcid" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24ZM8.3 17.4H6.8V7.6h1.5v9.8ZM7.5 6.4a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm3 1.2h3.7c3.5 0 5.1 2.5 5.1 4.9 0 2.6-2 4.9-5.1 4.9h-3.7V7.6Zm1.5 1.3V16h2.1c3 0 3.7-2.3 3.7-3.5 0-2-1.3-3.6-3.8-3.6h-2Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6.5L21 7"/></g></symbol>
+  <symbol id="i-external" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M6 3.5H3.5v9h9V10M9 3h4v4M12.8 3.2 7.5 8.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M8 2.5v8M4.5 7.2 8 10.7l3.5-3.5M3 13.5h10"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- =====================================================================
+     HEADER
+     ===================================================================== -->
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="brand" href="#top">Daniel Velladurai</a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#writing">Writing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-tools">
+      <a class="button button-small" href="daniel_cv.pdf" download="Daniel-Willson-Velladurai-CV.pdf">CV</a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Switch colour theme">
+        <svg class="when-light" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="when-dark" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </div>
-</section>
+</header>
 
-<!-- Research Focus -->
-<section id="research" class="py-24 md:py-32 px-6 border-t border-border">
-  <div class="max-w-content mx-auto">
-    <div class="flex items-center gap-4 mb-16">
-      <div class="h-px w-8 bg-accent/40"></div>
-      <p class="text-text-muted text-sm font-medium tracking-widest uppercase">Research Focus</p>
+<main id="main">
+
+<!-- =====================================================================
+     1. HERO
+     ===================================================================== -->
+<section class="hero wrap" aria-labelledby="hero-name">
+
+  <div class="hero-text">
+    <h1 id="hero-name">Daniel Willson Velladurai</h1>
+    <p class="hero-statement">Research engineer building explainable, multimodal AI for medical imaging.</p>
+    <p class="hero-sub">I recently graduated in AI and machine learning from Alliance University. I publish research, and I also <a href="#projects">build working software</a>.</p>
+
+    <div class="hero-actions">
+      <a class="button button-primary" href="#research">View research</a>
+      <a class="button" href="#projects">View projects</a>
+      <a class="button" href="daniel_cv.pdf" download="Daniel-Willson-Velladurai-CV.pdf">
+        <svg aria-hidden="true"><use href="#i-download"/></svg> Download CV
+      </a>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-bg-card border border-border rounded-2xl p-8 hover:bg-bg-card-hover hover:border-border-hover transition-all duration-300 fade-up">
-        <h3 class="font-heading text-xl font-semibold mb-4">Medical AI</h3>
-        <p class="text-text-secondary leading-relaxed text-[15px]">Developing robust, clinically viable deep learning models for disease diagnosis, prognosis, and treatment planning using multimodal healthcare data.</p>
-      </div>
-      <div class="bg-bg-card border border-border rounded-2xl p-8 hover:bg-bg-card-hover hover:border-border-hover transition-all duration-300 fade-up stagger-1">
-        <h3 class="font-heading text-xl font-semibold mb-4">Computer Vision</h3>
-        <p class="text-text-secondary leading-relaxed text-[15px]">Advancing state-of-the-art architectures for medical image analysis, focusing on anomaly detection, segmentation, and feature extraction in complex medical imaging.</p>
-      </div>
-      <div class="bg-bg-card border border-border rounded-2xl p-8 hover:bg-bg-card-hover hover:border-border-hover transition-all duration-300 fade-up stagger-2">
-        <h3 class="font-heading text-xl font-semibold mb-4">Explainable AI</h3>
-        <p class="text-text-secondary leading-relaxed text-[15px]">Building transparent systems that provide interpretable rationales for clinical predictions, bridging the trust gap between complex models and healthcare practitioners.</p>
-      </div>
-    </div>
+
+    <ul class="social" aria-label="Profiles">
+      <li><a href="https://github.com/DanielWill-1" title="GitHub" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg><span class="sr-only">GitHub</span></a></li>
+      <li><a href="https://scholar.google.com/citations?user=iRLOZa0AAAAJ&amp;hl=en" title="Google Scholar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-scholar"/></svg><span class="sr-only">Google Scholar</span></a></li>
+      <li><a href="https://www.linkedin.com/in/daniel-willson-76b17024b/" title="LinkedIn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg><span class="sr-only">LinkedIn</span></a></li>
+      <li><a href="https://orcid.org/0009-0008-1379-8716" title="ORCID" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-orcid"/></svg><span class="sr-only">ORCID</span></a></li>
+      <li><a href="mailto:danielwillson004@gmail.com" title="Email"><svg aria-hidden="true"><use href="#i-mail"/></svg><span class="sr-only">Email</span></a></li>
+    </ul>
   </div>
-</section>
 
-<!-- About -->
-<section id="about" class="py-24 md:py-32 px-6 border-t border-border">
-  <div class="max-w-content mx-auto">
-    <div class="flex items-center gap-4 mb-16">
-      <div class="h-px w-8 bg-accent/40"></div>
-      <p class="text-text-muted text-sm font-medium tracking-widest uppercase">About</p>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
-      <div class="md:col-span-8 space-y-6 fade-up">
-        <h2 class="font-heading text-3xl font-bold tracking-tight">Architecting Intelligence.</h2>
-        <div class="text-text-secondary leading-relaxed space-y-4 text-[15px]">
-          <p>I am Daniel Velladurai, an AI Researcher and Engineer operating at the intersection of theoretical machine learning and scalable infrastructure. My work is dedicated to advancing the capabilities of large-scale foundation models while ensuring their deployment is efficient, robust, and aligned with human intent.</p>
-          <p>With a foundation built on rigorous academic inquiry and honed through high-stakes engineering challenges, I approach artificial intelligence not merely as a set of algorithms, but as complex systems that require principled design. I believe the next leap in AI will come from closing the gap between raw computational power and elegant, interpretable architectures.</p>
-        </div>
-      </div>
-      <div class="md:col-span-4 fade-up stagger-1">
-        <div class="bg-bg-card border border-border rounded-2xl p-8 space-y-6">
-          <h3 class="font-heading text-sm font-semibold text-text-muted uppercase tracking-widest">Focus Areas</h3>
-          <div class="space-y-5">
-            <div>
-              <p class="text-text-primary font-medium text-sm">Foundation Models</p>
-              <p class="text-text-muted text-[13px] mt-1">Exploring sparse attention and memory augmentation for efficient context windows.</p>
-            </div>
-            <div>
-              <p class="text-text-primary font-medium text-sm">Alignment &amp; Safety</p>
-              <p class="text-text-muted text-[13px] mt-1">Developing robust reward modeling for interpretable and controllable systems.</p>
-            </div>
-            <div>
-              <p class="text-text-primary font-medium text-sm">Systems for ML</p>
-              <p class="text-text-muted text-[13px] mt-1">Optimizing distributed training for heterogeneous compute clusters.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <!-- "Latest" strip: edit these when you have news -->
+  <div class="latest">
+    <h2 class="latest-title">Latest</h2>
+    <ul>
+      <li>
+        <span class="status status-published">Published</span>
+        <a href="https://doi.org/10.1038/s41598-026-52864-2" target="_blank" rel="noopener"><em>Scientific Reports</em> (Nature Portfolio), 2026</a>
+        <p>Diabetic foot ulcer assessment with explainable AI</p>
+      </li>
+      <li>
+        <span class="status status-published">Published</span>
+        <a href="https://link.springer.com/article/10.1007/s42452-026-09128-5" target="_blank" rel="noopener"><em>Discover Applied Sciences</em>, 2026</a>
+        <p>Foot ulcer segmentation with Mamba and U-Net++</p>
+      </li>
+      <li>
+        <span class="status status-accepted">Accepted</span>
+        <a href="#paper-retina">CVR 2026</a>
+        <p>Retinopathy staging from fundus and OCT images</p>
+      </li>
+      <li>
+        <span class="status status-building">Building</span>
+        <a href="#ghostledger">GhostLedger</a>
+        <p>A local-first personal finance platform</p>
+      </li>
+    </ul>
   </div>
 </section>
 
-<!-- Projects -->
-<section id="projects" class="py-24 md:py-32 px-6 border-t border-border">
-  <div class="max-w-content mx-auto">
-    <div class="flex items-center gap-4 mb-16">
-      <div class="h-px w-8 bg-accent/40"></div>
-      <p class="text-text-muted text-sm font-medium tracking-widest uppercase">Projects</p>
+<!-- =====================================================================
+     2. ABOUT  (bio, timeline, skills)
+     ===================================================================== -->
+<section class="section wrap" id="about" aria-labelledby="about-title">
+  <header class="section-head">
+    <h2 id="about-title">About</h2>
+  </header>
+
+  <div class="about-grid">
+    <div class="bio">
+      <p>I’m Daniel, an AI researcher working on medical imaging. My work has centred on diabetic complications: assessing foot ulcers from photographs, and grading retinopathy from fundus and OCT images.</p>
+      <p>I care about explanations as much as accuracy. A prediction a clinician can’t inspect is hard to act on, so I use methods such as Grad-CAM and LIME to show what a model was looking at.</p>
+      <p>I studied Computer Science and Engineering (AI and machine learning) at Alliance University, and since 2025 I have been a volunteer research assistant at its Center of Excellence in Computer Vision.</p>
+      <p>I’m working towards multimodal AI that reads different kinds of medical images together and explains its reasoning, so that clinicians have good grounds to trust it or question it.</p>
     </div>
 
-    <!-- Featured: GhostLedger -->
-    <article class="bg-bg-card border border-border rounded-2xl p-8 md:p-12 mb-12 hover:border-border-hover transition-all duration-300 fade-up">
-      <div class="flex flex-wrap items-center gap-3 mb-5">
-        <h3 class="font-heading text-2xl font-semibold">GhostLedger</h3>
-        <span class="px-2.5 py-0.5 text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full uppercase tracking-wider">Active Development</span>
+    <ol class="timeline" aria-label="Education and research experience">
+      <li>
+        <p class="when">June 2025 to present</p>
+        <h3>Volunteer Research Assistant</h3>
+        <p>Center of Excellence in Computer Vision, Alliance University. Advisor: Dr. Saswati Debnath.</p>
+        <p>Foot ulcer segmentation and multimodal retinal analysis. I have also mentored junior researchers in experiment design and model training.</p>
+      </li>
+      <li>
+        <p class="when">August 2022 to August 2026</p>
+        <h3>B.Tech, Computer Science and Engineering</h3>
+        <p>Artificial Intelligence and Machine Learning, Alliance University, Bengaluru.</p>
+      </li>
+    </ol>
+  </div>
+
+  <h3 class="sub-title" id="skills">Skills</h3>
+  <dl class="skills">
+    <div><dt>Machine learning</dt><dd>PyTorch, TensorFlow, pandas, NumPy, Matplotlib</dd></div>
+    <div><dt>Languages</dt><dd>Python, C/C++, SQL, JavaScript, TypeScript, HTML/CSS, R</dd></div>
+    <div><dt>Web and APIs</dt><dd>React, Node.js, Express.js, FastAPI, Flask, Django</dd></div>
+    <div><dt>Databases</dt><dd>PostgreSQL, MongoDB, SQLite</dd></div>
+    <div><dt>Cloud and tools</dt><dd>Google Cloud, Azure, Firebase, Supabase, Docker, Kubernetes, GitHub Actions, Git, Postman</dd></div>
+  </dl>
+
+  <h3 class="sub-title" id="certifications">Certifications</h3>
+  <dl class="skills">
+    <div><dt>CertNexus</dt><dd><a href="https://coursera.org/share/070a437aa4f0befd7e1e202d0877a901" target="_blank" rel="noopener">Certified Artificial Intelligence Practitioner</a></dd></div>
+    <div><dt>IBM</dt><dd><a href="https://coursera.org/share/fcd3171eed1af08c33884bbba24d8d0f" target="_blank" rel="noopener">Machine Learning with Python</a></dd></div>
+    <div><dt>ABB</dt><dd><a href="https://stem.org/blockchain/186203067/" target="_blank" rel="noopener">Robot operation and programming (GoFa cobot material handling, OmniCore)</a>, April 2026</dd></div>
+  </dl>
+</section>
+
+<!-- =====================================================================
+     3. RESEARCH
+     ===================================================================== -->
+<section class="section wrap" id="research" aria-labelledby="research-title">
+  <header class="section-head">
+    <h2 id="research-title">Research</h2>
+    <p>I work on models that read medical images and can show a clinician why they reached an answer.</p>
+  </header>
+
+  <!-- Focus areas -->
+  <dl class="focus">
+    <div>
+      <dt>Medical AI</dt>
+      <dd>Deep learning for disease diagnosis, prognosis and treatment planning from multimodal healthcare data.</dd>
+    </div>
+    <div>
+      <dt>Computer vision</dt>
+      <dd>Architectures for medical image analysis: anomaly detection, segmentation and feature extraction.</dd>
+    </div>
+    <div>
+      <dt>Explainable AI</dt>
+      <dd>Interpretable reasons behind clinical predictions, so practitioners have grounds to trust or question them.</dd>
+    </div>
+  </dl>
+
+  <h3 class="sub-title">Featured papers</h3>
+
+  <!-- Featured paper 1 -->
+  <article class="paper paper-lead" id="paper-dfu">
+    <div class="paper-body">
+      <p class="paper-meta">
+        <span class="status status-published">Published</span>
+        <span><em>Scientific Reports</em> (Nature Portfolio), 2026</span>
+      </p>
+      <h4>An AI-driven Framework for Diabetic Foot Ulcer Classification, Segmentation, and Depth Estimation</h4>
+      <p class="paper-summary">One explainable pipeline classifies a foot ulcer, segments it, estimates its depth and writes a clinical report. It reached 96.86% classification accuracy and 98.97% ROC-AUC on the hold-out test set.</p>
+      <ul class="tags" aria-label="Key methods">
+        <li>EfficientNet-B0</li><li>U-Net</li><li>MiDaS</li><li>Grad-CAM</li><li>LIME</li>
+      </ul>
+      <p class="authors">S. Debnath, <strong>D. W. Velladurai</strong> et al.</p>
+      <p class="links"><a href="https://doi.org/10.1038/s41598-026-52864-2" target="_blank" rel="noopener">Read the paper <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+    </div>
+
+    <figure class="flow" aria-label="Pipeline: a foot photograph goes to classification, segmentation and depth estimation, which are explained and combined into a clinical report.">
+      <div class="node node-input">Foot ulcer photograph</div>
+      <div class="fork fork-split fork-three" aria-hidden="true"></div>
+      <div class="branch">
+        <div class="node">Classify<small>EfficientNet-B0</small></div>
+        <div class="node">Segment<small>U-Net</small></div>
+        <div class="node">Depth<small>MiDaS</small></div>
       </div>
-      <p class="text-text-secondary leading-relaxed mb-6 max-w-3xl">A local-first personal finance platform focused on privacy, speed, and developer-first architecture.</p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
-        <div>
-          <h4 class="font-heading text-sm font-semibold text-text-muted uppercase tracking-widest mb-4">Highlights</h4>
-          <ul class="grid grid-cols-2 gap-x-4 gap-y-2">
-            <li class="text-text-secondary text-sm flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent/60 shrink-0"></span>Local-first architecture</li>
-            <li class="text-text-secondary text-sm flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent/60 shrink-0"></span>SQLite database</li>
-            <li class="text-text-secondary text-sm flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent/60 shrink-0"></span>CSV Import</li>
-            <li class="text-text-secondary text-sm flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent/60 shrink-0"></span>Rule Engine</li>
-            <li class="text-text-secondary text-sm flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent/60 shrink-0"></span>Duplicate Detection</li>
-            <li class="text-text-secondary text-sm flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent/60 shrink-0"></span>Recurring Transactions</li>
-            <li class="text-text-secondary text-sm flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent/60 shrink-0"></span>AI Assistant</li>
-            <li class="text-text-secondary text-sm flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent/60 shrink-0"></span>Docker Support</li>
-            <li class="text-text-secondary text-sm flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent/60 shrink-0"></span>Import History</li>
-            <li class="text-text-secondary text-sm flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent/60 shrink-0"></span>Undo Support</li>
-            <li class="text-text-secondary text-sm flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-accent/60 shrink-0"></span>Chat Persistence</li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-heading text-sm font-semibold text-text-muted uppercase tracking-widest mb-4">Technology Stack</h4>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 text-xs font-medium bg-accent/10 text-accent border border-accent/20 rounded-full">React</span>
-            <span class="px-3 py-1.5 text-xs font-medium bg-accent/10 text-accent border border-accent/20 rounded-full">TypeScript</span>
-            <span class="px-3 py-1.5 text-xs font-medium bg-violet-500/10 text-violet-300 border border-violet-500/20 rounded-full">Vite</span>
-            <span class="px-3 py-1.5 text-xs font-medium bg-teal-500/8 text-teal-300 border border-teal-500/20 rounded-full">TailwindCSS</span>
-            <span class="px-3 py-1.5 text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-full">Express</span>
-            <span class="px-3 py-1.5 text-xs font-medium bg-rose-500/10 text-rose-300 border border-rose-500/20 rounded-full">SQLite</span>
-            <span class="px-3 py-1.5 text-xs font-medium text-text-secondary border border-border rounded-full">better-sqlite3</span>
-            <span class="px-3 py-1.5 text-xs font-medium text-text-secondary border border-border rounded-full">Drizzle ORM</span>
-            <span class="px-3 py-1.5 text-xs font-medium text-text-secondary border border-border rounded-full">TanStack Query</span>
-            <span class="px-3 py-1.5 text-xs font-medium text-text-secondary border border-border rounded-full">PapaParse</span>
-            <span class="px-3 py-1.5 text-xs font-medium text-text-secondary border border-border rounded-full">Zod</span>
-            <span class="px-3 py-1.5 text-xs font-medium text-text-secondary border border-border rounded-full">Recharts</span>
-            <span class="px-3 py-1.5 text-xs font-medium text-text-secondary border border-border rounded-full">Docker</span>
-            <span class="px-3 py-1.5 text-xs font-medium text-text-secondary border border-border rounded-full">Helmet</span>
-            <span class="px-3 py-1.5 text-xs font-medium text-text-secondary border border-border rounded-full">Vitest</span>
-            <span class="px-3 py-1.5 text-xs font-medium text-text-secondary border border-border rounded-full">Supertest</span>
-          </div>
-        </div>
-      </div>
-      <div class="flex flex-wrap items-center gap-3 pt-6 border-t border-border">
-        <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-sm font-medium bg-white/5 border border-border rounded-lg hover:bg-white/10 transition-colors">GitHub &#8599;</a>
-        <a href="#" class="px-4 py-2 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors">Live Demo &#8599;</a>
+      <div class="fork fork-merge fork-three" aria-hidden="true"></div>
+      <div class="node">Explain<small>Grad-CAM and LIME</small></div>
+      <div class="join" aria-hidden="true"></div>
+      <div class="node node-output">Clinical report</div>
+    </figure>
+  </article>
+
+  <div class="paper-pair">
+    <!-- Featured paper 2 -->
+    <article class="paper" id="paper-mamba">
+      <figure class="flow" aria-label="Pipeline: a foot ulcer image goes through a hybrid Mamba and U-Net++ model, which outlines the wound.">
+        <div class="node node-input">Foot ulcer image</div>
+        <div class="join" aria-hidden="true"></div>
+        <div class="node">Long-range spatial context<small>Mamba</small></div>
+        <div class="join" aria-hidden="true"></div>
+        <div class="node">Nested multi-scale fusion<small>U-Net++</small></div>
+        <div class="join" aria-hidden="true"></div>
+        <div class="node node-output">Wound outline</div>
+      </figure>
+      <div class="paper-body">
+        <p class="paper-meta">
+          <span class="status status-published">Published</span>
+          <span><em>Discover Applied Sciences</em>, 2026</span>
+        </p>
+        <h4>Hybrid Mamba and UNet++ Framework for Robust Diabetic Foot Ulcer Segmentation</h4>
+        <p class="paper-summary">Combines Mamba with U-Net++ to segment foot ulcers, reaching Dice scores of 0.9140 on FUSC2021 and 0.8427 on DFUC2022, ahead of standard U-Net and U-Net++.</p>
+        <ul class="tags" aria-label="Key methods">
+          <li>Mamba</li><li>U-Net++</li><li>Segmentation</li>
+        </ul>
+        <p class="authors"><strong>D. W. Velladurai</strong>, R. Venkatesan, S. Debnath, J. Kishore, V. Tiwari</p>
+        <p class="links"><a href="https://link.springer.com/article/10.1007/s42452-026-09128-5" target="_blank" rel="noopener">Read the paper <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
       </div>
     </article>
 
-    <!-- Project Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-      <!-- Spotify -->
-      <article class="bg-bg-card border border-border rounded-2xl p-8 flex flex-col hover:border-border-hover transition-all duration-300 fade-up">
-        <div class="flex flex-wrap items-center gap-3 mb-3">
-          <h3 class="font-heading text-lg font-semibold">Spotify Music Recommender</h3>
+    <!-- Featured paper 3 -->
+    <article class="paper" id="paper-retina">
+      <figure class="flow" aria-label="Pipeline: fundus images and OCT scans pass through a hybrid vision transformer with two-level feature fusion to give a retinopathy stage.">
+        <div class="branch">
+          <div class="node node-input">Fundus image</div>
+          <div class="node node-input">OCT scan</div>
         </div>
-        <p class="text-text-secondary text-sm leading-relaxed mb-5 flex-1">Machine learning recommendation system that generates personalized Spotify music recommendations using user listening preferences.</p>
-        <div class="flex flex-wrap gap-1.5 mb-5">
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-accent/10 text-accent border border-accent/20 rounded-full">Python</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-violet-500/10 text-violet-300 border border-violet-500/20 rounded-full">Scikit-learn</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-teal-500/8 text-teal-300 border border-teal-500/20 rounded-full">Spotify API</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium text-text-secondary border border-border rounded-full">Pandas</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium text-text-secondary border border-border rounded-full">NumPy</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium text-text-secondary border border-border rounded-full">Matplotlib</span>
-        </div>
-        <div class="flex items-center gap-3 pt-4 border-t border-border">
-          <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium bg-white/5 border border-border rounded-lg hover:bg-white/10 transition-colors">GitHub &#8599;</a>
-          <a href="#" class="px-3 py-1.5 text-xs font-medium text-text-secondary hover:text-text-primary transition-colors">Demo &#8599;</a>
-        </div>
-      </article>
-
-      <!-- GhostLink -->
-      <article class="bg-bg-card border border-border rounded-2xl p-8 flex flex-col hover:border-border-hover transition-all duration-300 fade-up stagger-1">
-        <div class="flex flex-wrap items-center gap-3 mb-3">
-          <h3 class="font-heading text-lg font-semibold">GhostLink</h3>
-        </div>
-        <p class="text-text-secondary text-sm leading-relaxed mb-5 flex-1">Experimental end-to-end encrypted peer-to-peer chat application using WebRTC and local-first architecture.</p>
-        <div class="flex flex-wrap gap-1.5 mb-5">
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-accent/10 text-accent border border-accent/20 rounded-full">React</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-violet-500/10 text-violet-300 border border-violet-500/20 rounded-full">TypeScript</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-teal-500/8 text-teal-300 border border-teal-500/20 rounded-full">WebRTC</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-full">Web Crypto API</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium text-text-secondary border border-border rounded-full">TailwindCSS</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium text-text-secondary border border-border rounded-full">Vite</span>
-        </div>
-        <div class="flex items-center gap-3 pt-4 border-t border-border">
-          <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium bg-white/5 border border-border rounded-lg hover:bg-white/10 transition-colors">GitHub &#8599;</a>
-          <a href="#" class="px-3 py-1.5 text-xs font-medium text-text-secondary hover:text-text-primary transition-colors">Demo &#8599;</a>
-        </div>
-      </article>
-
-      <!-- Audentra -->
-      <article class="bg-bg-card border border-border rounded-2xl p-8 flex flex-col hover:border-border-hover transition-all duration-300 fade-up stagger-2">
-        <div class="flex flex-wrap items-center gap-3 mb-3">
-          <h3 class="font-heading text-lg font-semibold">Audentra Voice Form</h3>
-        </div>
-        <p class="text-text-secondary text-sm leading-relaxed mb-5 flex-1">Voice-powered form completion platform using speech recognition and speech synthesis for accessibility and intelligent data entry workflows.</p>
-        <div class="flex flex-wrap gap-1.5 mb-5">
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-accent/10 text-accent border border-accent/20 rounded-full">React</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-violet-500/10 text-violet-300 border border-violet-500/20 rounded-full">TypeScript</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-teal-500/8 text-teal-300 border border-teal-500/20 rounded-full">Vite</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-full">Node.js</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium text-text-secondary border border-border rounded-full">Express</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium text-text-secondary border border-border rounded-full">TailwindCSS</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium text-text-secondary border border-border rounded-full">GCP Speech-to-Text</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium text-text-secondary border border-border rounded-full">GCP Text-to-Speech</span>
-        </div>
-        <div class="flex items-center gap-3 pt-4 border-t border-border">
-          <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium bg-white/5 border border-border rounded-lg hover:bg-white/10 transition-colors">GitHub &#8599;</a>
-          <a href="#" class="px-3 py-1.5 text-xs font-medium text-text-secondary hover:text-text-primary transition-colors">Demo &#8599;</a>
-        </div>
-      </article>
-
-      <!-- Auto Comic Translator -->
-      <article class="bg-bg-card border border-border rounded-2xl p-8 flex flex-col hover:border-border-hover transition-all duration-300 fade-up stagger-3">
-        <div class="flex flex-wrap items-center gap-3 mb-3">
-          <h3 class="font-heading text-lg font-semibold">Auto Comic Translator</h3>
-        </div>
-        <p class="text-text-secondary text-sm leading-relaxed mb-5 flex-1">Automatically translates comic panels using OCR, machine translation, and image rendering while preserving comic layouts.</p>
-        <div class="flex flex-wrap gap-1.5 mb-5">
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-accent/10 text-accent border border-accent/20 rounded-full">Python</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-violet-500/10 text-violet-300 border border-violet-500/20 rounded-full">OCR</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-teal-500/8 text-teal-300 border border-teal-500/20 rounded-full">OpenCV</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium text-text-secondary border border-border rounded-full">Translation API</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium text-text-secondary border border-border rounded-full">Pillow</span>
-        </div>
-        <div class="flex items-center gap-3 pt-4 border-t border-border">
-          <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium bg-white/5 border border-border rounded-lg hover:bg-white/10 transition-colors">GitHub &#8599;</a>
-          <a href="#" class="px-3 py-1.5 text-xs font-medium text-text-secondary hover:text-text-primary transition-colors">Demo &#8599;</a>
-        </div>
-      </article>
-
-      <!-- Email Summarization -->
-      <article class="bg-bg-card border border-border rounded-2xl p-8 flex flex-col hover:border-border-hover transition-all duration-300 fade-up">
-        <div class="flex flex-wrap items-center gap-3 mb-3">
-          <h3 class="font-heading text-lg font-semibold">Email Summarization</h3>
-        </div>
-        <p class="text-text-secondary text-sm leading-relaxed mb-5 flex-1">Privacy-focused email summarization system with secure OAuth authentication and AI-assisted summarization.</p>
-        <div class="flex flex-wrap gap-1.5 mb-5">
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-accent/10 text-accent border border-accent/20 rounded-full">Python</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-violet-500/10 text-violet-300 border border-violet-500/20 rounded-full">FastAPI</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-teal-500/8 text-teal-300 border border-teal-500/20 rounded-full">OAuth2</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium text-text-secondary border border-border rounded-full">Gmail API</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium text-text-secondary border border-border rounded-full">LLMs</span>
-        </div>
-        <div class="flex items-center gap-3 pt-4 border-t border-border">
-          <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium bg-white/5 border border-border rounded-lg hover:bg-white/10 transition-colors">GitHub &#8599;</a>
-          <a href="#" class="px-3 py-1.5 text-xs font-medium text-text-secondary hover:text-text-primary transition-colors">Demo &#8599;</a>
-        </div>
-      </article>
-
-      <!-- Finite State Automata -->
-      <article class="bg-bg-card border border-border rounded-2xl p-8 flex flex-col hover:border-border-hover transition-all duration-300 fade-up stagger-1">
-        <div class="flex flex-wrap items-center gap-3 mb-3">
-          <h3 class="font-heading text-lg font-semibold">FSA Simulator</h3>
-        </div>
-        <p class="text-text-secondary text-sm leading-relaxed mb-5 flex-1">Interactive finite automata simulator supporting deterministic and nondeterministic automata with visual state transitions.</p>
-        <div class="flex flex-wrap gap-1.5 mb-5">
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-accent/10 text-accent border border-accent/20 rounded-full">HTML</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-violet-500/10 text-violet-300 border border-violet-500/20 rounded-full">CSS</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-teal-500/8 text-teal-300 border border-teal-500/20 rounded-full">JavaScript</span>
-        </div>
-        <div class="flex items-center gap-3 pt-4 border-t border-border">
-          <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium bg-white/5 border border-border rounded-lg hover:bg-white/10 transition-colors">GitHub &#8599;</a>
-          <a href="#" class="px-3 py-1.5 text-xs font-medium text-text-secondary hover:text-text-primary transition-colors">Demo &#8599;</a>
-        </div>
-      </article>
-
-      <!-- Stock Maintenance -->
-      <article class="bg-bg-card border border-border rounded-2xl p-8 flex flex-col hover:border-border-hover transition-all duration-300 fade-up stagger-2">
-        <div class="flex flex-wrap items-center gap-3 mb-3">
-          <h3 class="font-heading text-lg font-semibold">Stock Maintenance</h3>
-        </div>
-        <p class="text-text-secondary text-sm leading-relaxed mb-5 flex-1">Inventory and stock management system supporting CRUD operations, product tracking, and administrative workflows.</p>
-        <div class="flex flex-wrap gap-1.5 mb-5">
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-accent/10 text-accent border border-accent/20 rounded-full">HTML</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-violet-500/10 text-violet-300 border border-violet-500/20 rounded-full">CSS</span>
-          <span class="px-2.5 py-1 text-[11px] font-medium bg-teal-500/8 text-teal-300 border border-teal-500/20 rounded-full">JavaScript</span>
-        </div>
-        <div class="flex items-center gap-3 pt-4 border-t border-border">
-          <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium bg-white/5 border border-border rounded-lg hover:bg-white/10 transition-colors">GitHub &#8599;</a>
-          <a href="#" class="px-3 py-1.5 text-xs font-medium text-text-secondary hover:text-text-primary transition-colors">Demo &#8599;</a>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- Featured Research -->
-<section id="featured-research" class="py-24 md:py-32 px-6 border-t border-border">
-  <div class="max-w-content mx-auto">
-    <div class="flex items-center gap-4 mb-16">
-      <div class="h-px w-8 bg-accent/40"></div>
-      <p class="text-text-muted text-sm font-medium tracking-widest uppercase">Featured Research</p>
-    </div>
-    <div class="space-y-8">
-
-      <!-- Featured #1: Nature Scientific Reports -->
-      <article class="bg-bg-card border border-border rounded-2xl p-8 md:p-12 flex flex-col md:flex-row gap-8 md:gap-16 items-start group hover:border-border-hover transition-all duration-300 fade-up">
-        <div class="md:w-5/12 space-y-5">
-          <div class="flex items-center gap-3">
-            <span class="text-accent text-xs font-medium tracking-widest uppercase">Journal Article · 2026</span>
-            <span class="px-2 py-0.5 text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full uppercase tracking-wider">Published</span>
-          </div>
-          <h3 class="font-heading text-2xl font-semibold leading-tight group-hover:text-accent transition-colors duration-300">An AI-driven Framework for Diabetic Foot Ulcer Classification, Segmentation, and Depth Estimation</h3>
-          <p class="text-text-muted text-xs tracking-wider uppercase">Scientific Reports (Nature Portfolio)</p>
-          <div class="flex flex-wrap gap-2 pt-1">
-            <span class="px-2.5 py-1 text-[11px] font-medium bg-accent/10 text-accent border border-accent/20 rounded-full">Binary Classification</span>
-            <span class="px-2.5 py-1 text-[11px] font-medium bg-accent/10 text-accent border border-accent/20 rounded-full">Semantic Segmentation</span>
-            <span class="px-2.5 py-1 text-[11px] font-medium bg-violet-500/10 text-violet-300 border border-violet-500/20 rounded-full">Depth Estimation</span>
-            <span class="px-2.5 py-1 text-[11px] font-medium bg-teal-500/8 text-teal-300 border border-teal-500/20 rounded-full">Explainable AI</span>
-            <span class="px-2.5 py-1 text-[11px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-full">Clinical Report Generation</span>
-          </div>
-        </div>
-        <div class="md:w-7/12 space-y-6 md:pt-10">
-          <p class="text-text-secondary leading-relaxed">An end-to-end explainable AI framework for automated diabetic foot ulcer assessment integrating binary classification, semantic segmentation, monocular depth estimation, Grad-CAM &amp; LIME explainability, and automated clinical report generation within a unified diagnostic pipeline.</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-2.5 py-1 text-xs font-medium bg-accent/10 text-accent border border-accent/20 rounded-full">EfficientNet-B0</span>
-            <span class="px-2.5 py-1 text-xs font-medium bg-violet-500/10 text-violet-300 border border-violet-500/20 rounded-full">U-Net</span>
-            <span class="px-2.5 py-1 text-xs font-medium bg-teal-500/8 text-teal-300 border border-teal-500/20 rounded-full">MiDaS</span>
-            <span class="px-2.5 py-1 text-xs font-medium text-text-secondary border border-border rounded-full">Grad-CAM</span>
-            <span class="px-2.5 py-1 text-xs font-medium text-text-secondary border border-border rounded-full">LIME</span>
-          </div>
-          <p class="text-text-muted text-sm">D. W. Velladurai et al.</p>
-          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-border">
-            <a href="#" class="px-4 py-2 text-sm font-medium bg-white/5 border border-border rounded-lg hover:bg-white/10 transition-colors">Paper</a>
-            <a href="https://doi.org/10.1038/s41598-026-52864-2" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors">DOI</a>
-            <a href="#" class="px-4 py-2 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors">PDF</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Featured #2: CVR 2026 -->
-      <article class="bg-bg-card border border-border rounded-2xl p-8 md:p-12 flex flex-col md:flex-row gap-8 md:gap-16 items-start group hover:border-border-hover transition-all duration-300 fade-up stagger-1">
-        <div class="md:w-5/12 space-y-5">
-          <div class="flex items-center gap-3">
-            <span class="text-accent text-xs font-medium tracking-widest uppercase">Conference · 2026</span>
-            <span class="px-2 py-0.5 text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full uppercase tracking-wider">Accepted</span>
-          </div>
-          <h3 class="font-heading text-2xl font-semibold leading-tight group-hover:text-accent transition-colors duration-300">Dual-Stream Hybrid Vision Transformers for Multi-Modal Diabetic Retinopathy Staging and DME Detection</h3>
-          <p class="text-text-muted text-xs tracking-wider uppercase">CVR 2026</p>
-          <div class="flex flex-wrap gap-2 pt-1">
-            <span class="px-2.5 py-1 text-[11px] font-medium bg-accent/10 text-accent border border-accent/20 rounded-full">MaxViT</span>
-            <span class="px-2.5 py-1 text-[11px] font-medium bg-accent/10 text-accent border border-accent/20 rounded-full">Fundus + OCT</span>
-            <span class="px-2.5 py-1 text-[11px] font-medium bg-violet-500/10 text-violet-300 border border-violet-500/20 rounded-full">Dual Stream</span>
-            <span class="px-2.5 py-1 text-[11px] font-medium bg-teal-500/8 text-teal-300 border border-teal-500/20 rounded-full">DR Staging</span>
-            <span class="px-2.5 py-1 text-[11px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-full">DME Detection</span>
-            <span class="px-2.5 py-1 text-[11px] font-medium text-text-secondary border border-border rounded-full">Multi-Modal AI</span>
-          </div>
-        </div>
-        <div class="md:w-7/12 space-y-6 md:pt-10">
-          <p class="text-text-secondary leading-relaxed">A dual-stream Hybrid Vision Transformer architecture based on MaxViT for multimodal retinal disease analysis using Fundus and OCT images to simultaneously perform diabetic retinopathy staging and diabetic macular edema detection without requiring paired datasets.</p>
-          <p class="text-text-muted text-sm">D. W. Velladurai et al.</p>
-          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-border">
-            <a href="#" class="px-4 py-2 text-sm font-medium bg-white/5 border border-border rounded-lg hover:bg-white/10 transition-colors">Paper</a>
-            <a href="#" class="px-4 py-2 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors">Slides</a>
-            <a href="#" class="px-4 py-2 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors">Code</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Featured #3: TinyViT-ProtoNet -->
-      <article class="bg-bg-card border border-border rounded-2xl p-8 md:p-12 flex flex-col md:flex-row gap-8 md:gap-16 items-start group hover:border-border-hover transition-all duration-300 fade-up stagger-2">
-        <div class="md:w-5/12 space-y-5">
-          <div class="flex items-center gap-3">
-            <span class="text-accent text-xs font-medium tracking-widest uppercase">Journal Article · 2026</span>
-            <span class="px-2 py-0.5 text-[11px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-full uppercase tracking-wider">Under Peer Review</span>
-          </div>
-          <h3 class="font-heading text-2xl font-semibold leading-tight group-hover:text-accent transition-colors duration-300">TinyViT-ProtoNet: A Few-Shot Learning Framework for Robust Surface Defect Detection in Metal Manufacturing</h3>
-          <p class="text-text-muted text-xs tracking-wider uppercase">Engineering Applications of Artificial Intelligence</p>
-          <div class="flex flex-wrap gap-2 pt-1">
-            <span class="px-2.5 py-1 text-xs font-medium bg-accent/10 text-accent border border-accent/20 rounded-full">99.79% Accuracy</span>
-            <span class="px-2.5 py-1 text-xs font-medium bg-violet-500/10 text-violet-300 border border-violet-500/20 rounded-full">Few-Shot Learning</span>
-            <span class="px-2.5 py-1 text-xs font-medium bg-teal-500/8 text-teal-300 border border-teal-500/20 rounded-full">Sequential Split</span>
-            <span class="px-2.5 py-1 text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-full">Cross-Dataset Validation</span>
-          </div>
-        </div>
-        <div class="md:w-7/12 space-y-6 md:pt-10">
-          <p class="text-text-secondary leading-relaxed">A hybrid Tiny Vision Transformer and Prototypical Network architecture for industrial few-shot surface defect detection under strict non-leaky evaluation protocols with extensive cross-dataset validation on GC10, Severstal, and DAGM2007.</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-2.5 py-1 text-xs font-medium bg-accent/10 text-accent border border-accent/20 rounded-full">TinyViT</span>
-            <span class="px-2.5 py-1 text-xs font-medium bg-violet-500/10 text-violet-300 border border-violet-500/20 rounded-full">Prototypical Networks</span>
-            <span class="px-2.5 py-1 text-xs font-medium text-text-secondary border border-border rounded-full">GC10</span>
-            <span class="px-2.5 py-1 text-xs font-medium text-text-secondary border border-border rounded-full">Severstal</span>
-            <span class="px-2.5 py-1 text-xs font-medium text-text-secondary border border-border rounded-full">DAGM2007</span>
-          </div>
-          <p class="text-text-muted text-sm">D. W. Velladurai et al.</p>
-          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-border">
-            <a href="#" class="px-4 py-2 text-sm font-medium bg-white/5 border border-border rounded-lg hover:bg-white/10 transition-colors">Paper</a>
-            <a href="#" class="px-4 py-2 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors">Manuscript</a>
-            <a href="#" class="px-4 py-2 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors">Code</a>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- Publications -->
-<section id="publications" class="py-24 md:py-32 px-6 border-t border-border">
-  <div class="max-w-content mx-auto">
-    <div class="flex items-center gap-4 mb-16">
-      <div class="h-px w-8 bg-accent/40"></div>
-      <p class="text-text-muted text-sm font-medium tracking-widest uppercase">Publications</p>
-    </div>
-
-    <div class="space-y-6">
-
-      <!-- Nature -->
-      <article class="bg-bg-card border border-border rounded-2xl p-8 hover:border-border-hover transition-all duration-300 fade-up">
-        <div class="flex items-center gap-3 mb-3">
-          <span class="text-accent text-xs font-medium tracking-widest uppercase">Scientific Reports (Nature Portfolio) · 2026</span>
-          <span class="px-2 py-0.5 text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full uppercase tracking-wider">Published</span>
-        </div>
-        <h4 class="font-heading text-lg font-semibold mb-2 hover:text-accent transition-colors duration-200">An AI-driven Framework for Diabetic Foot Ulcer Classification, Segmentation, and Depth Estimation</h4>
-        <p class="text-text-muted text-sm">D. W. Velladurai et al.</p>
-        <div class="flex flex-wrap items-center gap-3 mt-4 pt-4 border-t border-border">
-          <a href="#" class="px-3 py-1.5 text-xs font-medium bg-white/5 border border-border rounded-lg hover:bg-white/10 transition-colors">Paper</a>
-          <a href="https://doi.org/10.1038/s41598-026-52864-2" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium text-text-secondary hover:text-text-primary transition-colors">DOI</a>
-        </div>
-      </article>
-
-      <!-- TinyViT-ProtoNet -->
-      <article class="bg-bg-card border border-border rounded-2xl p-8 hover:border-border-hover transition-all duration-300 fade-up stagger-1">
-        <div class="flex items-center gap-3 mb-3">
-          <span class="text-accent text-xs font-medium tracking-widest uppercase">Engineering Applications of Artificial Intelligence · 2026</span>
-          <span class="px-2 py-0.5 text-[11px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-full uppercase tracking-wider">Under Peer Review</span>
-        </div>
-        <h4 class="font-heading text-lg font-semibold mb-2 hover:text-accent transition-colors duration-200">TinyViT-ProtoNet: A Few-Shot Learning Framework for Robust Surface Defect Detection in Metal Manufacturing</h4>
-        <p class="text-text-muted text-sm">D. W. Velladurai et al.</p>
-      </article>
-
-      <!-- Mamba + UNet++ -->
-      <article class="bg-bg-card border border-border rounded-2xl p-8 hover:border-border-hover transition-all duration-300 fade-up stagger-2">
-        <div class="flex items-center gap-3 mb-3">
-          <span class="text-accent text-xs font-medium tracking-widest uppercase">Signals, Image and Video Processing</span>
-          <span class="px-2 py-0.5 text-[11px] font-medium bg-violet-500/10 text-violet-300 border border-violet-500/20 rounded-full uppercase tracking-wider">Upcoming Submission</span>
-        </div>
-        <h4 class="font-heading text-lg font-semibold mb-2 hover:text-accent transition-colors duration-200">Hybrid Mamba and UNet++ Framework for Robust Diabetic Foot Ulcer Segmentation</h4>
-        <p class="text-text-muted text-sm">D. W. Velladurai et al.</p>
-      </article>
-
-      <!-- CVR 2026 -->
-      <article class="bg-bg-card border border-border rounded-2xl p-8 hover:border-border-hover transition-all duration-300 fade-up stagger-3">
-        <div class="flex items-center gap-3 mb-3">
-          <span class="text-accent text-xs font-medium tracking-widest uppercase">CVR 2026</span>
-          <span class="px-2 py-0.5 text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full uppercase tracking-wider">Accepted</span>
-        </div>
-        <h4 class="font-heading text-lg font-semibold mb-2 hover:text-accent transition-colors duration-200">Dual-Stream Hybrid Vision Transformers for Multi-Modal Diabetic Retinopathy Staging and DME Detection</h4>
-        <p class="text-text-muted text-sm">D. W. Velladurai et al.</p>
-      </article>
-
-      <!-- AICTA 2025 -->
-      <article class="bg-bg-card border border-border rounded-2xl p-8 hover:border-border-hover transition-all duration-300 fade-up stagger-4">
-        <div class="flex items-center gap-3 mb-3">
-          <span class="text-accent text-xs font-medium tracking-widest uppercase">AICTA 2025</span>
-          <span class="px-2 py-0.5 text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full uppercase tracking-wider">Published</span>
-        </div>
-        <h4 class="font-heading text-lg font-semibold mb-2 hover:text-accent transition-colors duration-200">Hybrid ResNet50–Xception Framework for Diabetic Foot Ulcer Classification</h4>
-        <p class="text-text-muted text-sm">D. W. Velladurai, S. Debnath, K. Ramalakshmi, R. Radha</p>
-      </article>
-
-      <!-- MiND 2025 -->
-      <article class="bg-bg-card border border-border rounded-2xl p-8 hover:border-border-hover transition-all duration-300 fade-up">
-        <div class="flex items-center gap-3 mb-3">
-          <span class="text-accent text-xs font-medium tracking-widest uppercase">MiND 2025</span>
-          <span class="px-2 py-0.5 text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full uppercase tracking-wider">Published</span>
-        </div>
-        <h4 class="font-heading text-lg font-semibold mb-2 hover:text-accent transition-colors duration-200">Gesture to Speech for Regional Language</h4>
-        <p class="text-text-secondary text-sm mb-2">Real-time gesture recognition system for regional language speech synthesis using CNNs, OpenCV, and multilingual text-to-speech.</p>
-        <p class="text-text-muted text-sm">D. W. Velladurai et al.</p>
-      </article>
-
-      <!-- In Preparation -->
-      <article class="bg-bg-card border border-border rounded-2xl p-8 hover:border-border-hover transition-all duration-300 fade-up">
-        <div class="flex items-center gap-3 mb-3">
-          <span class="text-accent text-xs font-medium tracking-widest uppercase">2025</span>
-          <span class="px-2 py-0.5 text-[11px] font-medium bg-violet-500/10 text-violet-300 border border-violet-500/20 rounded-full uppercase tracking-wider">In Preparation</span>
-        </div>
-        <h4 class="font-heading text-lg font-semibold mb-2 hover:text-accent transition-colors duration-200">A Hybrid Deep Learning Framework for Multi-Class Diabetic Foot Ulcer Classification</h4>
-        <p class="text-text-secondary text-sm mb-2">Multi-class diabetic foot ulcer classification using a hybrid EfficientNetB3 and Transformer architecture integrated into a complete CAD pipeline.</p>
-        <p class="text-text-muted text-sm">D. W. Velladurai et al.</p>
-      </article>
-
-      <!-- Skin Cancer -->
-      <article class="bg-bg-card border border-border rounded-2xl p-8 hover:border-border-hover transition-all duration-300 fade-up">
-        <div class="flex items-center gap-3 mb-3">
-          <span class="text-accent text-xs font-medium tracking-widest uppercase">AICTA 2026</span>
-          <span class="px-2 py-0.5 text-[11px] font-medium text-text-muted border border-border rounded-full uppercase tracking-wider">Coming Soon</span>
-        </div>
-        <h4 class="font-heading text-lg font-semibold mb-2 hover:text-accent transition-colors duration-200">A Deep Learning Framework for Skin Cancer Segmentation and Multi-Class Classification</h4>
-        <p class="text-text-muted text-sm">D. W. Velladurai et al.</p>
-      </article>
-
-      <!-- Iris-Fingerprint -->
-      <article class="bg-bg-card border border-border rounded-2xl p-8 hover:border-border-hover transition-all duration-300 fade-up">
-        <div class="flex items-center gap-3 mb-3">
-          <span class="text-accent text-xs font-medium tracking-widest uppercase">AICTA 2026</span>
-          <span class="px-2 py-0.5 text-[11px] font-medium text-text-muted border border-border rounded-full uppercase tracking-wider">Coming Soon</span>
-        </div>
-        <h4 class="font-heading text-lg font-semibold mb-2 hover:text-accent transition-colors duration-200">Iris–Fingerprint Based Biometric Authentication using Adaptive Feature-Level Fusion</h4>
-        <p class="text-text-muted text-sm">D. W. Velladurai et al.</p>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- Timeline -->
-<section id="timeline" class="py-24 md:py-32 px-6 border-t border-border">
-  <div class="max-w-content mx-auto">
-    <div class="flex items-center gap-4 mb-16">
-      <div class="h-px w-8 bg-accent/40"></div>
-      <p class="text-text-muted text-sm font-medium tracking-widest uppercase">Timeline</p>
-    </div>
-    <div class="relative pl-8 border-l border-border fade-up">
-      <div class="absolute w-3 h-3 bg-accent rounded-full -left-[6.5px] top-1.5"></div>
-      <span class="text-text-muted text-xs font-medium tracking-widest uppercase">2022 — 2026</span>
-      <h3 class="font-heading text-lg font-semibold mt-2">B.Tech in Computer Science Engineering</h3>
-      <p class="text-text-secondary text-sm mt-1">Artificial Intelligence &amp; Machine Learning</p>
-      <p class="text-text-muted text-sm mt-1">Alliance University · Expected Graduation: 2026</p>
-    </div>
-  </div>
-</section>
-
-<!-- Technical Skills -->
-<section id="skills" class="py-24 md:py-32 px-6 border-t border-border">
-  <div class="max-w-content mx-auto">
-    <div class="flex items-center gap-4 mb-16">
-      <div class="h-px w-8 bg-accent/40"></div>
-      <p class="text-text-muted text-sm font-medium tracking-widest uppercase">Skills</p>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-      <div class="fade-up">
-        <h3 class="font-heading text-sm font-semibold text-text-muted uppercase tracking-widest mb-5 pb-3 border-b border-border">Machine Learning</h3>
-        <div class="flex flex-wrap gap-2">
-          <span class="px-3.5 py-1.5 text-sm font-medium bg-accent/10 text-accent rounded-full">PyTorch</span>
-          <span class="px-3.5 py-1.5 text-sm font-medium bg-accent/10 text-accent rounded-full">JAX</span>
-          <span class="px-3.5 py-1.5 text-sm font-medium bg-accent/10 text-accent rounded-full">Transformers</span>
-          <span class="px-3.5 py-1.5 text-sm font-medium bg-accent/10 text-accent rounded-full">Triton</span>
-          <span class="px-3.5 py-1.5 text-sm font-medium bg-accent/10 text-accent rounded-full">Ray</span>
-        </div>
+        <div class="fork fork-merge" aria-hidden="true"></div>
+        <div class="node">Hybrid Vision Transformer<small>CNN detail with Transformer attention</small></div>
+        <div class="join" aria-hidden="true"></div>
+        <div class="node">Dual-level feature fusion<small>Works with unpaired data</small></div>
+        <div class="join" aria-hidden="true"></div>
+        <div class="node node-output">Retinopathy stage</div>
+      </figure>
+      <div class="paper-body">
+        <p class="paper-meta">
+          <span class="status status-accepted">Accepted</span>
+          <span>CVR 2026</span>
+        </p>
+        <h4>Multimodal Fusion of Fundus Images and OCT using Hybrid Vision Transformers</h4>
+        <p class="paper-summary">Stages diabetic retinopathy from fundus images and OCT scans without needing them to be paired, reaching a quadratic weighted kappa of 0.822.</p>
+        <ul class="tags" aria-label="Key methods">
+          <li>Hybrid ViT</li><li>Fundus + OCT</li><li>Multimodal fusion</li>
+        </ul>
+        <p class="authors"><strong>D. W. Velladurai</strong>, Akshay N., Tharini G., Nazmil Noushad, Revathi T.</p>
       </div>
-      <div class="fade-up stagger-1">
-        <h3 class="font-heading text-sm font-semibold text-text-muted uppercase tracking-widest mb-5 pb-3 border-b border-border">Languages</h3>
-        <div class="flex flex-wrap gap-2">
-          <span class="px-3.5 py-1.5 text-sm font-medium bg-violet-500/8 text-violet-300 rounded-full">Python</span>
-          <span class="px-3.5 py-1.5 text-sm font-medium bg-violet-500/8 text-violet-300 rounded-full">C++</span>
-          <span class="px-3.5 py-1.5 text-sm font-medium bg-violet-500/8 text-violet-300 rounded-full">CUDA</span>
-          <span class="px-3.5 py-1.5 text-sm font-medium bg-violet-500/8 text-violet-300 rounded-full">Rust</span>
-        </div>
-      </div>
-      <div class="fade-up stagger-2">
-        <h3 class="font-heading text-sm font-semibold text-text-muted uppercase tracking-widest mb-5 pb-3 border-b border-border">Infrastructure</h3>
-        <div class="flex flex-wrap gap-2">
-          <span class="px-3.5 py-1.5 text-sm font-medium bg-teal-500/8 text-teal-300 rounded-full">Kubernetes</span>
-          <span class="px-3.5 py-1.5 text-sm font-medium bg-teal-500/8 text-teal-300 rounded-full">Docker</span>
-          <span class="px-3.5 py-1.5 text-sm font-medium bg-teal-500/8 text-teal-300 rounded-full">GCP</span>
-          <span class="px-3.5 py-1.5 text-sm font-medium bg-teal-500/8 text-teal-300 rounded-full">AWS</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Writing / Blog -->
-<section id="writing" class="py-24 md:py-32 px-6 border-t border-border">
-  <div class="max-w-content mx-auto">
-    <div class="flex items-center gap-4 mb-16">
-      <div class="h-px w-8 bg-accent/40"></div>
-      <p class="text-text-muted text-sm font-medium tracking-widest uppercase">Writing</p>
-    </div>
-    <article class="bg-bg-card border border-border rounded-2xl p-8 md:p-10 hover:border-border-hover transition-all duration-300 group fade-up">
-      <a href="blog1.html" class="block space-y-4">
-        <time class="text-text-muted text-xs font-medium tracking-widest uppercase">May 30, 2026</time>
-        <h3 class="font-heading text-2xl font-semibold group-hover:text-accent transition-colors duration-200">What is Machine Learning?</h3>
-        <p class="text-text-secondary leading-relaxed max-w-3xl">An introduction to how computers learn from data and power the intelligent systems we use every day.</p>
-        <div class="inline-flex items-center gap-2 text-accent text-sm font-medium pt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          Read Article <span>&#8594;</span>
-        </div>
-      </a>
     </article>
-    <div class="mt-8 fade-up stagger-1">
-      <a href="blogs.html" class="inline-flex items-center gap-2 text-text-secondary hover:text-text-primary text-sm font-medium transition-colors duration-200">
-        View all posts &#8594;
-      </a>
-    </div>
+  </div>
+
+  <!-- ===== Full publication list, grouped by status =====
+       To add a paper, copy one <li> into the right group. -->
+  <h3 class="sub-title" id="publications">All publications</h3>
+
+  <div class="pub-group">
+    <h4><span class="status status-published">Published</span></h4>
+    <ol class="pubs">
+      <li>
+        <h5><a href="https://doi.org/10.1038/s41598-026-52864-2" target="_blank" rel="noopener">An AI-driven Framework for Diabetic Foot Ulcer Classification, Segmentation, and Depth Estimation</a></h5>
+        <p class="venue"><em>Scientific Reports</em> (Nature Portfolio), 2026</p>
+        <p class="authors">S. Debnath, <strong>D. W. Velladurai</strong> et al.</p>
+      </li>
+      <li>
+        <h5><a href="https://link.springer.com/article/10.1007/s42452-026-09128-5" target="_blank" rel="noopener">Hybrid Mamba and UNet++ Framework for Robust Diabetic Foot Ulcer Segmentation</a></h5>
+        <p class="venue"><em>Discover Applied Sciences</em>, vol. 8, article 1135, 2026</p>
+        <p class="authors"><strong>D. W. Velladurai</strong>, R. Venkatesan, S. Debnath, J. Kishore, V. Tiwari</p>
+      </li>
+      <li>
+        <h5><a href="https://link.springer.com/chapter/10.1007/978-3-032-31230-3_1" target="_blank" rel="noopener">Gesture to Speech for Regional Language</a></h5>
+        <p class="venue">MIND 2025, CCIS 2981, Springer Nature, 2026</p>
+        <p class="authors">S. Debnath, M. Senbagavalli, <strong>D. W. Velladurai</strong>, P. V. Gunakimath</p>
+      </li>
+    </ol>
+  </div>
+
+  <div class="pub-group">
+    <h4><span class="status status-accepted">Accepted</span></h4>
+    <ol class="pubs">
+      <li>
+        <h5><a href="#paper-retina">Multimodal Fusion of Fundus Images and OCT using Hybrid Vision Transformers</a></h5>
+        <p class="venue">CVR 2026 (Lecture Notes in Networks and Systems, Springer)</p>
+        <p class="authors"><strong>D. W. Velladurai</strong>, Akshay N., Tharini G., Nazmil Noushad, Revathi T.</p>
+      </li>
+      <li>
+        <h5>Hybrid ResNet50–Xception Framework for Diabetic Foot Ulcer Classification</h5>
+        <p class="venue">AICTA 2025 (Lecture Notes in Networks and Systems, Springer)</p>
+        <p class="authors"><strong>D. W. Velladurai</strong>, S. Debnath, K. Ramalakshmi, R. Radha</p>
+      </li>
+    </ol>
+  </div>
+
+  <div class="pub-group">
+    <h4><span class="status status-review">Under review</span></h4>
+    <ol class="pubs">
+      <li>
+        <h5>Adaptive Few-Shot Learning for Surface Defect Detection using Hybrid Vision Transformers</h5>
+        <p class="venue"><em>Signal, Image and Video Processing</em> (Springer)</p>
+        <p class="authors"><strong>D. W. Velladurai</strong>, G. Manasa, Asha Kurian</p>
+      </li>
+    </ol>
+  </div>
+
+  <div class="pub-group pub-group-prep">
+    <h4><span class="status status-prep">In preparation</span></h4>
+    <ol class="pubs">
+      <li>
+        <h5>A Hybrid Deep Learning Framework for Multi-Class Diabetic Foot Ulcer Classification</h5>
+        <p class="venue">2025</p>
+        <p class="note">A hybrid EfficientNetB3 and Transformer architecture inside a complete computer-aided diagnosis pipeline.</p>
+        <p class="authors"><strong>D. W. Velladurai</strong> et al.</p>
+      </li>
+      <li>
+        <h5>A Deep Learning Framework for Skin Cancer Segmentation and Multi-Class Classification</h5>
+        <p class="venue">AICTA 2026, coming soon</p>
+        <p class="authors"><strong>D. W. Velladurai</strong> et al.</p>
+      </li>
+      <li>
+        <h5>Iris–Fingerprint Based Biometric Authentication using Adaptive Feature-Level Fusion</h5>
+        <p class="venue">AICTA 2026, coming soon</p>
+        <p class="authors"><strong>D. W. Velladurai</strong> et al.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
-<!-- Contact -->
-<section id="contact" class="py-24 md:py-32 px-6 border-t border-border">
-  <div class="max-w-content mx-auto text-center">
-    <div class="flex items-center justify-center gap-4 mb-16">
-      <div class="h-px w-8 bg-accent/40"></div>
-      <p class="text-text-muted text-sm font-medium tracking-widest uppercase">Contact</p>
-    </div>
-    <h2 class="font-heading text-3xl md:text-4xl font-bold tracking-tight mb-4 fade-up">Let's connect</h2>
-    <p class="text-text-secondary text-lg max-w-xl mx-auto mb-12 fade-up stagger-1">Open to discussing research, exploring new ideas, potential collaborations, or career opportunities.</p>
-    <a href="mailto:danielwillson004@gmail.com" class="inline-flex items-center gap-3 font-heading text-2xl md:text-3xl font-bold text-text-primary hover:text-accent transition-colors duration-300 mb-16 fade-up stagger-2 group">
-      danielwillson004@gmail.com
-      <span class="text-accent/60 group-hover:translate-x-1 group-hover:text-accent transition-all duration-300">&#8599;</span>
-    </a>
-    <div class="flex flex-wrap items-center justify-center gap-8 md:gap-16 pt-12 border-t border-border fade-up stagger-3">
-      <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener noreferrer" class="text-text-secondary hover:text-accent transition-colors duration-200 font-medium text-sm">GitHub</a>
-      <a href="https://www.linkedin.com/in/daniel-willson-velladurai-76b17024b/" target="_blank" rel="noopener noreferrer" class="text-text-secondary hover:text-accent transition-colors duration-200 font-medium text-sm">LinkedIn</a>
-      <a href="https://scholar.google.com/citations?user=iRLOZa0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="text-text-secondary hover:text-accent transition-colors duration-200 font-medium text-sm">Google Scholar</a>
-      <a href="https://arxiv.org/a/danWill123" target="_blank" rel="noopener noreferrer" class="text-text-secondary hover:text-accent transition-colors duration-200 font-medium text-sm">arXiv</a>
-    </div>
+<!-- =====================================================================
+     4. PROJECTS
+     ===================================================================== -->
+<section class="section wrap" id="projects" aria-labelledby="projects-title">
+  <header class="section-head">
+    <h2 id="projects-title">Projects</h2>
+    <p>Software I have designed and built. Pick any project to read more about it.</p>
+  </header>
+
+  <!-- To add a project: copy one <article> below AND one <li> in the grid,
+       and give them the same id / href. The first article shows by default. -->
+
+  <!-- The big panel: one <article> per project, only the chosen one is shown -->
+  <div class="showcase">
+    <article class="flagship" id="project-hobbyistt" data-project tabindex="-1" aria-labelledby="project-hobbyistt-name">
+      <div class="flagship-intro">
+        <p class="paper-meta"><span class="status status-role">Co-founder</span></p>
+        <h3 id="project-hobbyistt-name">Hobbyistt</h3>
+        <p class="flagship-lede">A web app for people with hobbies: join communities, share posts, and find, host and sign up for events. I’m one of its co-founders.</p>
+        <ul class="tags" aria-label="Built with"><li>React</li><li>TypeScript</li><li>Supabase</li><li>Firebase</li></ul>
+        <p class="links">
+          <a href="https://hobbyistt.com" target="_blank" rel="noopener">Visit hobbyistt.com <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+        </p>
+      </div>
+      <dl class="features">
+        <div>
+          <dt>Communities for every hobby</dt>
+          <dd>Hubs group communities by hobby. Each community can be public, approval-only or private.</dd>
+        </div>
+        <div>
+          <dt>Events from start to finish</dt>
+          <dd>Find events by search or calendar, register, or host your own and see who is coming.</dd>
+        </div>
+        <div>
+          <dt>A feed to talk in</dt>
+          <dd>Posts with pictures and link previews, replies, reactions and notifications.</dd>
+        </div>
+        <div>
+          <dt>Moderation built in</dt>
+          <dd>Members can report posts, and community staff and site admins review them.</dd>
+        </div>
+      </dl>
+    </article>
+
+    <article class="flagship" id="ghostledger" data-project tabindex="-1" aria-labelledby="ghostledger-name">
+      <div class="flagship-intro">
+        <p class="paper-meta"><span class="status status-building">Active development</span></p>
+        <h3 id="ghostledger-name">GhostLedger</h3>
+        <p class="flagship-lede">A local-first personal finance platform focused on privacy, speed and a developer-first architecture.</p>
+        <ul class="tags" aria-label="Built with"><li>TypeScript</li><li>React</li><li>Express</li><li>SQLite</li></ul>
+        <p class="links">
+          <a href="https://github.com/DanielWill-1/Finance-Expense-Tracker" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+        </p>
+      </div>
+      <dl class="features">
+        <div>
+          <dt>Your data stays with you</dt>
+          <dd>Runs locally on SQLite with Drizzle ORM, and ships with Docker Compose.</dd>
+        </div>
+        <div>
+          <dt>Imports that clean themselves up</dt>
+          <dd>Multi-bank CSV import with format detection, categorisation, exact and fuzzy duplicate detection, and rollback.</dd>
+        </div>
+        <div>
+          <dt>A tested API underneath</dt>
+          <dd>36 REST endpoints for transactions, accounts, analytics and recurring expenses, with 28 backend tests.</dd>
+        </div>
+        <div>
+          <dt>Built-in assistant</dt>
+          <dd>An AI assistant whose conversations persist between sessions.</dd>
+        </div>
+      </dl>
+    </article>
+
+    <article class="flagship" id="project-audentra" data-project tabindex="-1" aria-labelledby="project-audentra-name">
+      <div class="flagship-intro">
+        <h3 id="project-audentra-name">Audentra Voice Form</h3>
+        <p class="flagship-lede">A web app for filling in forms by voice, with reusable forms and templates.</p>
+        <ul class="tags" aria-label="Built with"><li>Django</li><li>HTMX</li><li>JavaScript</li><li>Supabase</li></ul>
+        <p class="links">
+          <a href="https://github.com/DanielWill-1/Audentra" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+          <a href="https://audentra.onrender.com" target="_blank" rel="noopener">Live demo <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+        </p>
+      </div>
+      <dl class="features">
+        <div>
+          <dt>Fill by voice</dt>
+          <dd>Build a form once, reuse it, and fill it in by speaking.</dd>
+        </div>
+        <div>
+          <dt>Private to your account</dt>
+          <dd>Recent forms are saved with Supabase. You can view them, export them as JSON or delete them.</dd>
+        </div>
+        <div>
+          <dt>Searchable history</dt>
+          <dd>An activity log you can search and filter.</dd>
+        </div>
+        <div>
+          <dt>Speech services are opt-in</dt>
+          <dd>Groq and Google Cloud speech need your consent. Without them the app runs in a mock mode.</dd>
+        </div>
+      </dl>
+    </article>
+
+    <article class="flagship" id="project-ghostlink" data-project tabindex="-1" aria-labelledby="project-ghostlink-name">
+      <div class="flagship-intro">
+        <p class="paper-meta"><span class="status status-building">Work in progress</span></p>
+        <h3 id="project-ghostlink-name">GhostLink</h3>
+        <p class="flagship-lede">An experimental chat app where messages go straight between two browsers and nothing is kept.</p>
+        <ul class="tags" aria-label="Built with"><li>TypeScript</li><li>React</li><li>WebRTC</li><li>Web Crypto</li></ul>
+        <p class="links">
+          <a href="https://github.com/DanielWill-1/QR-Encrypted-Chat-Room" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+        </p>
+      </div>
+      <dl class="features">
+        <div>
+          <dt>Encrypted end to end</dt>
+          <dd>Messages travel over WebRTC data channels using ECDH P-256, HKDF-SHA-256 and AES-GCM-256.</dd>
+        </div>
+        <div>
+          <dt>Invite with a QR code</dt>
+          <dd>Connect through a signalling server, or negotiate the connection by hand.</dd>
+        </div>
+        <div>
+          <dt>Built to disappear</dt>
+          <dd>No persistent storage, and you can destroy a session at any time.</dd>
+        </div>
+      </dl>
+    </article>
+
+    <article class="flagship" id="project-comic" data-project tabindex="-1" aria-labelledby="project-comic-name">
+      <div class="flagship-intro">
+        <h3 id="project-comic-name">Auto Comic Translator</h3>
+        <p class="flagship-lede">Translates Korean, Japanese and Chinese comics locally and lays the English over the page.</p>
+        <ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>PaddleOCR</li><li>MarianMT</li></ul>
+        <p class="links">
+          <a href="https://github.com/DanielWill-1/auto-comic-translator" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+        </p>
+      </div>
+      <dl class="features">
+        <div>
+          <dt>Runs on your machine</dt>
+          <dd>Self-hosted text recognition and neural translation.</dd>
+        </div>
+        <div>
+          <dt>Works in the browser</dt>
+          <dd>A Chromium extension adds overlays and follows the reading order.</dd>
+        </div>
+        <div>
+          <dt>Much faster on Chinese</dt>
+          <dd>Picking the OCR model automatically cut a benchmark sample from 49.6 to 15.0 seconds.</dd>
+        </div>
+      </dl>
+    </article>
+
+    <article class="flagship" id="project-diabetes" data-project tabindex="-1" aria-labelledby="project-diabetes-name">
+      <div class="flagship-intro">
+        <h3 id="project-diabetes-name">Diabetes Prediction Pipeline</h3>
+        <p class="flagship-lede">An end-to-end pipeline that trains diabetes prediction models and serves them as an API.</p>
+        <ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>Docker</li><li>Terraform</li></ul>
+        <p class="links">
+          <a href="https://github.com/DanielWill-1/End-to-End-Prediction-Pipeline-with-CI-CD--IaC--and-Automated-Model-Retraining" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+        </p>
+      </div>
+      <dl class="features">
+        <div>
+          <dt>Models</dt>
+          <dd>Random Forest and XGBoost, served through a FastAPI REST API.</dd>
+        </div>
+        <div>
+          <dt>Automated delivery</dt>
+          <dd>CI/CD workflows, Docker containers and Terraform deployment to Google Cloud Run.</dd>
+        </div>
+        <div>
+          <dt>Keeps itself current</dt>
+          <dd>Automated preprocessing, model training and monitoring.</dd>
+        </div>
+      </dl>
+    </article>
+
+    <article class="flagship" id="project-email" data-project tabindex="-1" aria-labelledby="project-email-name">
+      <div class="flagship-intro">
+        <h3 id="project-email-name">Email Summarization</h3>
+        <p class="flagship-lede">Summarises your email with AI, with privacy in mind.</p>
+        <ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>Gmail API</li><li>LLMs</li></ul>
+        <p class="links">
+          <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener">GitHub profile <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+        </p>
+      </div>
+      <dl class="features">
+        <div>
+          <dt>Secure sign-in</dt>
+          <dd>Connects to Gmail using OAuth2.</dd>
+        </div>
+        <div>
+          <dt>AI summaries</dt>
+          <dd>Language models turn emails into short summaries.</dd>
+        </div>
+      </dl>
+    </article>
+
+    <article class="flagship" id="project-spotify" data-project tabindex="-1" aria-labelledby="project-spotify-name">
+      <div class="flagship-intro">
+        <h3 id="project-spotify-name">Spotify Music Recommender</h3>
+        <p class="flagship-lede">A machine learning system that recommends Spotify music based on what you listen to.</p>
+        <ul class="tags" aria-label="Built with"><li>Python</li><li>scikit-learn</li><li>Pandas</li><li>Spotify API</li></ul>
+        <p class="links">
+          <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener">GitHub profile <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+        </p>
+      </div>
+      <dl class="features">
+        <div>
+          <dt>Personal recommendations</dt>
+          <dd>Built from your own listening preferences.</dd>
+        </div>
+        <div>
+          <dt>The toolkit</dt>
+          <dd>scikit-learn for the model, with pandas, NumPy and Matplotlib for the data.</dd>
+        </div>
+      </dl>
+    </article>
+
+    <article class="flagship" id="project-fsa" data-project tabindex="-1" aria-labelledby="project-fsa-name">
+      <div class="flagship-intro">
+        <h3 id="project-fsa-name">FSA Simulator</h3>
+        <p class="flagship-lede">An interactive simulator for finite state automata.</p>
+        <ul class="tags" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <p class="links">
+          <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener">GitHub profile <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+        </p>
+      </div>
+      <dl class="features">
+        <div>
+          <dt>Both kinds</dt>
+          <dd>Supports deterministic and nondeterministic automata.</dd>
+        </div>
+        <div>
+          <dt>See it move</dt>
+          <dd>State transitions are shown visually.</dd>
+        </div>
+      </dl>
+    </article>
+
+    <article class="flagship" id="project-stock" data-project tabindex="-1" aria-labelledby="project-stock-name">
+      <div class="flagship-intro">
+        <h3 id="project-stock-name">Stock Maintenance</h3>
+        <p class="flagship-lede">A system for keeping track of stock and products.</p>
+        <ul class="tags" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <p class="links">
+          <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener">GitHub profile <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+        </p>
+      </div>
+      <dl class="features">
+        <div>
+          <dt>Product tracking</dt>
+          <dd>Add, view, update and delete stock records.</dd>
+        </div>
+        <div>
+          <dt>Admin workflows</dt>
+          <dd>Tools for the person running the inventory.</dd>
+        </div>
+      </dl>
+    </article>
   </div>
+
+  <!-- The small cards that choose what the panel shows (keep to 4 tags).
+       Main projects go in the first list, the rest under "Other projects". -->
+  <ul class="project-grid">
+    <li class="project">
+      <h3><a class="project-pick" href="#project-hobbyistt">Hobbyistt</a></h3>
+      <p>Communities and events for hobbies. Co-founder.</p>
+      <ul class="tags"><li>React</li><li>TypeScript</li><li>Supabase</li><li>Firebase</li></ul>
+      <p class="links"><a href="https://hobbyistt.com" target="_blank" rel="noopener" aria-label="Visit Hobbyistt">Visit site <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+    </li>
+    <li class="project">
+      <h3><a class="project-pick" href="#ghostledger">GhostLedger</a></h3>
+      <p>A local-first personal finance platform.</p>
+      <ul class="tags"><li>TypeScript</li><li>React</li><li>Express</li><li>SQLite</li></ul>
+      <p class="links"><a href="https://github.com/DanielWill-1/Finance-Expense-Tracker" target="_blank" rel="noopener" aria-label="Code for GhostLedger">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+    </li>
+    <li class="project">
+      <h3><a class="project-pick" href="#project-audentra">Audentra Voice Form</a></h3>
+      <p>Fill in forms by speaking.</p>
+      <ul class="tags"><li>Django</li><li>HTMX</li><li>JavaScript</li><li>Supabase</li></ul>
+      <p class="links"><a href="https://github.com/DanielWill-1/Audentra" target="_blank" rel="noopener" aria-label="Code for Audentra Voice Form">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a> <a href="https://audentra.onrender.com" target="_blank" rel="noopener" aria-label="Live demo for Audentra Voice Form">Live demo <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+    </li>
+    <li class="project">
+      <h3><a class="project-pick" href="#project-ghostlink">GhostLink</a></h3>
+      <p>End-to-end encrypted, peer-to-peer chat.</p>
+      <ul class="tags"><li>TypeScript</li><li>React</li><li>WebRTC</li><li>Web Crypto</li></ul>
+      <p class="links"><a href="https://github.com/DanielWill-1/QR-Encrypted-Chat-Room" target="_blank" rel="noopener" aria-label="Code for GhostLink">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+    </li>
+    <li class="project">
+      <h3><a class="project-pick" href="#project-comic">Auto Comic Translator</a></h3>
+      <p>Translates comics on your own machine.</p>
+      <ul class="tags"><li>Python</li><li>FastAPI</li><li>PaddleOCR</li><li>MarianMT</li></ul>
+      <p class="links"><a href="https://github.com/DanielWill-1/auto-comic-translator" target="_blank" rel="noopener" aria-label="Code for Auto Comic Translator">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+    </li>
+    <li class="project">
+      <h3><a class="project-pick" href="#project-diabetes">Diabetes Prediction Pipeline</a></h3>
+      <p>A machine learning service, from training to deployment.</p>
+      <ul class="tags"><li>Python</li><li>FastAPI</li><li>Docker</li><li>Terraform</li></ul>
+      <p class="links"><a href="https://github.com/DanielWill-1/End-to-End-Prediction-Pipeline-with-CI-CD--IaC--and-Automated-Model-Retraining" target="_blank" rel="noopener" aria-label="Code for Diabetes Prediction Pipeline">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+    </li>
+  </ul>
+
+  <h3 class="project-group-title" id="other-projects">Other projects</h3>
+  <ul class="project-grid" aria-labelledby="other-projects">
+    <li class="project">
+      <h4><a class="project-pick" href="#project-email">Email Summarization</a></h4>
+      <p>Privacy-focused email summaries.</p>
+      <ul class="tags"><li>Python</li><li>FastAPI</li><li>Gmail API</li><li>LLMs</li></ul>
+      <p class="links"><a href="https://github.com/DanielWill-1" target="_blank" rel="noopener" aria-label="GitHub profile for Email Summarization">GitHub profile <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+    </li>
+    <li class="project">
+      <h4><a class="project-pick" href="#project-spotify">Spotify Music Recommender</a></h4>
+      <p>Music picked from your listening habits.</p>
+      <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Pandas</li><li>Spotify API</li></ul>
+      <p class="links"><a href="https://github.com/DanielWill-1" target="_blank" rel="noopener" aria-label="GitHub profile for Spotify Music Recommender">GitHub profile <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+    </li>
+    <li class="project">
+      <h4><a class="project-pick" href="#project-fsa">FSA Simulator</a></h4>
+      <p>Watch finite automata run.</p>
+      <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+      <p class="links"><a href="https://github.com/DanielWill-1" target="_blank" rel="noopener" aria-label="GitHub profile for FSA Simulator">GitHub profile <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+    </li>
+    <li class="project">
+      <h4><a class="project-pick" href="#project-stock">Stock Maintenance</a></h4>
+      <p>Inventory management with admin workflows.</p>
+      <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+      <p class="links"><a href="https://github.com/DanielWill-1" target="_blank" rel="noopener" aria-label="GitHub profile for Stock Maintenance">GitHub profile <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+    </li>
+    <li class="project-more">
+      <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg> More on GitHub</a>
+    </li>
+  </ul>
 </section>
 
-<!-- Footer -->
-<footer class="py-12 px-6 border-t border-border">
-  <div class="max-w-content mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-    <div class="flex flex-col items-center md:items-start gap-1">
-      <p class="text-text-primary font-heading font-semibold text-sm">Daniel Willson Velladurai</p>
-      <p class="text-text-muted text-xs">© 2026</p>
-    </div>
-    <div class="flex flex-wrap justify-center gap-6 items-center">
-      <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener noreferrer" class="text-text-muted hover:text-text-primary text-sm transition-colors duration-200">GitHub</a>
-      <a href="https://www.linkedin.com/in/daniel-willson-velladurai-76b17024b/" target="_blank" rel="noopener noreferrer" class="text-text-muted hover:text-text-primary text-sm transition-colors duration-200">LinkedIn</a>
-      <a href="https://scholar.google.com/citations?user=iRLOZa0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="text-text-muted hover:text-text-primary text-sm transition-colors duration-200">Google Scholar</a>
-      <a href="https://orcid.org" target="_blank" rel="noopener noreferrer" class="text-text-muted hover:text-text-primary text-sm transition-colors duration-200">ORCID</a>
-      <a href="mailto:danielwillson004@gmail.com" class="text-text-muted hover:text-text-primary text-sm transition-colors duration-200">Email</a>
-    </div>
+<!-- =====================================================================
+     5. WRITING
+     ===================================================================== -->
+<section class="section wrap" id="writing" aria-labelledby="writing-title">
+  <header class="section-head">
+    <h2 id="writing-title">Writing</h2>
+  </header>
+
+  <!-- Add new posts at the top of this list, and in blogs.html too -->
+  <ul class="posts">
+    <li>
+      <time datetime="2026-05-30">30 May 2026</time>
+      <div>
+        <h3><a href="blog1.html">What is Machine Learning?</a></h3>
+        <p>An introduction to how computers learn from data and power the intelligent systems we use every day.</p>
+      </div>
+    </li>
+  </ul>
+  <!-- Hidden while there is only one post: delete the word "hidden" when you add a second -->
+  <p class="links posts-more" hidden><a href="blogs.html">All writing</a></p>
+</section>
+
+<!-- =====================================================================
+     6. CONTACT
+     ===================================================================== -->
+<section class="section wrap contact" id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">Let’s talk</h2>
+  <p>If you’re working on medical imaging or explainable AI, or have a research position or role in mind, I’d be glad to hear from you.</p>
+  <a class="email" href="mailto:danielwillson004@gmail.com">danielwillson004@<wbr>gmail.com</a>
+  <ul class="contact-links">
+    <li><a href="https://github.com/DanielWill-1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg> GitHub</a></li>
+    <li><a href="https://scholar.google.com/citations?user=iRLOZa0AAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-scholar"/></svg> Google Scholar</a></li>
+    <li><a href="https://www.linkedin.com/in/daniel-willson-76b17024b/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a></li>
+    <li><a href="https://orcid.org/0009-0008-1379-8716" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-orcid"/></svg> ORCID</a></li>
+    <li><a href="https://arxiv.org/a/danWill123" target="_blank" rel="noopener">arXiv <svg aria-hidden="true"><use href="#i-external"/></svg></a></li>
+  </ul>
+</section>
+
+</main>
+
+<!-- =====================================================================
+     FOOTER  (update the date when you change the site)
+     ===================================================================== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Daniel Willson Velladurai</p>
+    <p>Last updated <time datetime="2026-12-11">11 December 2026</time></p>
+    <a href="#top">Back to top</a>
   </div>
 </footer>
 
-<!-- Scroll Animations -->
-<script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-  document.querySelectorAll('.fade-up, .fade-in').forEach(el => observer.observe(el));
-
-  document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-    document.getElementById('mobile-menu').classList.toggle('hidden');
-  });
-
-  document.querySelectorAll('#mobile-menu a').forEach(link => {
-    link.addEventListener('click', () => {
-      document.getElementById('mobile-menu').classList.add('hidden');
-    });
-  });
-</script>
+<!-- If the script fails to load, fall back to the no-JavaScript layout so the menu stays usable -->
+<script src="script.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

@@ -1,173 +1,91 @@
 <!DOCTYPE html>
-<html class="dark" lang="en">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Writing — Daniel Velladurai</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<script>
-  tailwind.config = {
-    darkMode: "class",
-    theme: {
-      extend: {
-        colors: {
-          bg: "#121417",
-          "bg-card": "#1a1f2b",
-          "bg-card-hover": "#1f2532",
-          accent: "#4f8cff",
-          "accent-hover": "#6ba1ff",
-          "text-primary": "#e8eaed",
-          "text-secondary": "#9aa0ab",
-          "text-muted": "#5f6774",
-          border: "rgba(255,255,255,0.07)",
-          "border-hover": "rgba(255,255,255,0.12)",
-        },
-        fontFamily: {
-          heading: ["Space Grotesk", "sans-serif"],
-          body: ["Inter", "sans-serif"],
-        },
-        maxWidth: {
-          content: "1200px",
-        },
-      },
-    },
-  }
-</script>
-<style>
-  ::selection { background: rgba(79,140,255,0.3); color: #e8eaed; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f6f9">   <!-- colours the phone's browser bar; kept in step with the theme by script -->
+  <title>Writing, by Daniel Willson Velladurai</title>
+  <meta name="description" content="Notes on machine learning and AI by Daniel Willson Velladurai.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231d1938'/%3E%3Cpath d='M5 16h20m-5-5 6 5-6 5' fill='none' stroke='%23ff7dab' stroke-width='2.6'/%3E%3C/svg%3E">
 
-  .nav-link {
-    position: relative;
-    font-size: 14px;
-    font-weight: 500;
-    color: #9aa0ab;
-    transition: color 0.2s ease;
-  }
-  .nav-link:hover { color: #e8eaed; }
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    bottom: -4px;
-    left: 0;
-    width: 0;
-    height: 1.5px;
-    background: #4f8cff;
-    transition: width 0.25s ease;
-  }
-  .nav-link:hover::after { width: 100%; }
+  <!-- Apply the visitor's saved theme before the page paints (prevents a flash) -->
+  <script>
+    (function () {
+      var root = document.documentElement, saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      root.dataset.theme = saved === 'dark' ? 'dark' : 'light';   // light unless the visitor chose dark
+      document.querySelector('meta[name=theme-color]').content = saved === 'dark' ? '#121020' : '#f6f6f9';
+      root.classList.add('js');
+    })();
+  </script>
 
-  .fade-up {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
-  }
-  .fade-up.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .stagger-1 { transition-delay: 100ms; }
-</style>
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-bg text-text-primary font-body antialiased">
-<!-- Navigation -->
-<nav class="fixed top-0 left-0 right-0 z-50 bg-bg/85 backdrop-blur-lg border-b border-border">
-  <div class="max-w-content mx-auto px-6 h-16 flex items-center justify-between">
-    <a href="index.html" class="font-heading font-semibold text-lg tracking-tight text-text-primary">Daniel Velladurai</a>
-    <div class="hidden md:flex items-center gap-8">
-      <a href="index.html#research" class="nav-link">Research</a>
-      <a href="index.html#about" class="nav-link">About</a>
-      <a href="index.html#projects" class="nav-link">Projects</a>
-      <a href="index.html#publications" class="nav-link">Publications</a>
-      <a href="index.html#skills" class="nav-link">Skills</a>
-      <a href="blogs.html" class="nav-link">Writing</a>
-      <a href="index.html#contact" class="nav-link">Contact</a>
-    </div>
-    <div class="hidden md:flex items-center gap-3">
-      <a href="Daniel's Resume.pdf" download class="px-4 py-2 text-sm font-medium text-text-primary border border-border rounded-lg hover:border-border-hover hover:bg-white/5 transition-all duration-200">CV</a>
-      <a href="index.html#contact" class="px-4 py-2 text-sm font-medium bg-text-primary text-bg rounded-lg hover:bg-white transition-all duration-200">Get in Touch</a>
-    </div>
-    <button id="mobile-menu-btn" class="md:hidden text-text-primary p-1" aria-label="Toggle menu">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
-    </button>
-  </div>
-  <div id="mobile-menu" class="hidden md:hidden bg-bg border-t border-border px-6 py-4 flex flex-col gap-3">
-    <a href="index.html#research" class="nav-link block py-1">Research</a>
-    <a href="index.html#about" class="nav-link block py-1">About</a>
-    <a href="index.html#projects" class="nav-link block py-1">Projects</a>
-    <a href="index.html#publications" class="nav-link block py-1">Publications</a>
-    <a href="index.html#skills" class="nav-link block py-1">Skills</a>
-    <a href="blogs.html" class="nav-link block py-1">Writing</a>
-    <a href="index.html#contact" class="nav-link block py-1">Contact</a>
-    <div class="flex gap-3 pt-3">
-      <a href="Daniel's Resume.pdf" download class="px-4 py-2 text-sm font-medium text-text-primary border border-border rounded-lg flex-1 text-center">CV</a>
-      <a href="index.html#contact" class="px-4 py-2 text-sm font-medium bg-text-primary text-bg rounded-lg flex-1 text-center">Get in Touch</a>
-    </div>
-  </div>
-</nav>
+<body id="top">
 
-<!-- Header -->
-<main class="pt-32 pb-24 md:pt-40 md:pb-32 px-6">
-  <div class="max-w-content mx-auto">
-    <div class="flex items-center gap-4 mb-16">
-      <div class="h-px w-8 bg-accent/40"></div>
-      <p class="text-text-muted text-sm font-medium tracking-widest uppercase">Writing</p>
-    </div>
-    <div class="max-w-3xl mb-20 fade-up">
-      <h1 class="font-heading text-4xl md:text-5xl font-bold tracking-tight mb-6">Notes &amp; Essays</h1>
-      <p class="text-text-secondary text-lg leading-relaxed max-w-2xl">A chronological repository of technical thoughts, research updates, and structural engineering patterns for artificial intelligence systems.</p>
-    </div>
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></symbol>
+</svg>
 
-    <div class="space-y-6">
-      <article class="bg-bg-card border border-border rounded-2xl p-8 md:p-10 hover:border-border-hover transition-all duration-300 group fade-up stagger-1">
-        <a href="blog1.html" class="block space-y-4">
-          <time class="text-text-muted text-xs font-medium tracking-widest uppercase">May 30, 2026</time>
-          <h3 class="font-heading text-2xl font-semibold group-hover:text-accent transition-colors duration-200">What is Machine Learning?</h3>
-          <p class="text-text-secondary leading-relaxed max-w-3xl">An introduction to how computers learn from data and power the intelligent systems we use every day.</p>
-          <div class="inline-flex items-center gap-2 text-accent text-sm font-medium pt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            Read Article <span>&#8594;</span>
-          </div>
-        </a>
-      </article>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- =====================================================================
+     HEADER
+     ===================================================================== -->
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="brand" href="index.html">Daniel Velladurai</a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html#about">About</a>
+      <a href="index.html#research">Research</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="blogs.html" aria-current="page">Writing</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <div class="header-tools">
+      <a class="button button-small" href="daniel_cv.pdf" download="Daniel-Willson-Velladurai-CV.pdf">CV</a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Switch colour theme">
+        <svg class="when-light" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="when-dark" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </div>
+</header>
+
+<main id="main" class="wrap page">
+  <header class="section-head">
+    <h1>Writing</h1>
+    <p>Notes on machine learning and AI.</p>
+  </header>
+
+  <!-- To add a post: copy blog1.html, then copy one <li> here (newest first) -->
+  <ul class="posts">
+    <li>
+      <time datetime="2026-05-30">30 May 2026</time>
+      <div>
+        <h2><a href="blog1.html">What is Machine Learning?</a></h2>
+        <p>An introduction to how computers learn from data and power the intelligent systems we use every day.</p>
+      </div>
+    </li>
+  </ul>
 </main>
 
-<!-- Footer -->
-<footer class="py-12 px-6 border-t border-border">
-  <div class="max-w-content mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-    <div class="flex flex-col items-center md:items-start gap-1">
-      <p class="text-text-primary font-heading font-semibold text-sm">Daniel Willson Velladurai</p>
-      <p class="text-text-muted text-xs">© 2026</p>
-    </div>
-    <div class="flex flex-wrap justify-center gap-6 items-center">
-      <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener noreferrer" class="text-text-muted hover:text-text-primary text-sm transition-colors duration-200">GitHub</a>
-      <a href="https://www.linkedin.com/in/daniel-willson-velladurai-76b17024b/" target="_blank" rel="noopener noreferrer" class="text-text-muted hover:text-text-primary text-sm transition-colors duration-200">LinkedIn</a>
-      <a href="https://scholar.google.com/citations?user=iRLOZa0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="text-text-muted hover:text-text-primary text-sm transition-colors duration-200">Google Scholar</a>
-      <a href="mailto:danielwillson004@gmail.com" class="text-text-muted hover:text-text-primary text-sm transition-colors duration-200">Email</a>
-    </div>
+<!-- =====================================================================
+     FOOTER  (update the date when you change the site)
+     ===================================================================== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Daniel Willson Velladurai</p>
+    <p>Last updated <time datetime="2026-12-11">11 December 2026</time></p>
+    <a href="#top">Back to top</a>
   </div>
 </footer>
 
-<script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add('visible');
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-
-  document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-    document.getElementById('mobile-menu').classList.toggle('hidden');
-  });
-  document.querySelectorAll('#mobile-menu a').forEach(link => {
-    link.addEventListener('click', () => {
-      document.getElementById('mobile-menu').classList.add('hidden');
-    });
-  });
-</script>
+<!-- If the script fails to load, fall back to the no-JavaScript layout so the menu stays usable -->
+<script src="script.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

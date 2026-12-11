@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>What is Machine Learning? — Daniel Velladurai</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          bg: "#121417",
+          "bg-card": "#1a1f2b",
+          "bg-card-hover": "#1f2532",
+          accent: "#4f8cff",
+          "accent-hover": "#6ba1ff",
+          "text-primary": "#e8eaed",
+          "text-secondary": "#9aa0ab",
+          "text-muted": "#5f6774",
+          border: "rgba(255,255,255,0.07)",
+          "border-hover": "rgba(255,255,255,0.12)",
+        },
+        fontFamily: {
+          heading: ["Space Grotesk", "sans-serif"],
+          body: ["Inter", "sans-serif"],
+        },
+        maxWidth: {
+          content: "1200px",
+        },
+      },
+    },
+  }
+</script>
+<style>
+  ::selection { background: rgba(79,140,255,0.3); color: #e8eaed; }
+
+  .nav-link {
+    position: relative;
+    font-size: 14px;
+    font-weight: 500;
+    color: #9aa0ab;
+    transition: color 0.2s ease;
+  }
+  .nav-link:hover { color: #e8eaed; }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background: #4f8cff;
+    transition: width 0.25s ease;
+  }
+  .nav-link:hover::after { width: 100%; }
+
+  .prose h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: #e8eaed;
+    margin-top: 3rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .prose p {
+    color: #9aa0ab;
+    line-height: 1.75;
+    margin-bottom: 1.25rem;
+    font-size: 16px;
+  }
+  .prose strong { color: #e8eaed; font-weight: 600; }
+  .prose ul { color: #9aa0ab; line-height: 1.75; margin-bottom: 1.25rem; padding-left: 1.5rem; }
+  .prose ul li { margin-bottom: 0.5rem; }
+</style>
+</head>
+<body class="bg-bg text-text-primary font-body antialiased">
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-bg/85 backdrop-blur-lg border-b border-border">
+  <div class="max-w-content mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="index.html" class="font-heading font-semibold text-lg tracking-tight text-text-primary">Daniel Velladurai</a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="index.html#research" class="nav-link">Research</a>
+      <a href="index.html#about" class="nav-link">About</a>
+      <a href="index.html#projects" class="nav-link">Projects</a>
+      <a href="index.html#publications" class="nav-link">Publications</a>
+      <a href="index.html#skills" class="nav-link">Skills</a>
+      <a href="blogs.html" class="nav-link">Writing</a>
+      <a href="index.html#contact" class="nav-link">Contact</a>
+    </div>
+    <div class="hidden md:flex items-center gap-3">
+      <a href="Daniel's Resume.pdf" download class="px-4 py-2 text-sm font-medium text-text-primary border border-border rounded-lg hover:border-border-hover hover:bg-white/5 transition-all duration-200">CV</a>
+      <a href="index.html#contact" class="px-4 py-2 text-sm font-medium bg-text-primary text-bg rounded-lg hover:bg-white transition-all duration-200">Get in Touch</a>
+    </div>
+    <button id="mobile-menu-btn" class="md:hidden text-text-primary p-1" aria-label="Toggle menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden bg-bg border-t border-border px-6 py-4 flex flex-col gap-3">
+    <a href="index.html#research" class="nav-link block py-1">Research</a>
+    <a href="index.html#about" class="nav-link block py-1">About</a>
+    <a href="index.html#projects" class="nav-link block py-1">Projects</a>
+    <a href="index.html#publications" class="nav-link block py-1">Publications</a>
+    <a href="index.html#skills" class="nav-link block py-1">Skills</a>
+    <a href="blogs.html" class="nav-link block py-1">Writing</a>
+    <a href="index.html#contact" class="nav-link block py-1">Contact</a>
+    <div class="flex gap-3 pt-3">
+      <a href="Daniel's Resume.pdf" download class="px-4 py-2 text-sm font-medium text-text-primary border border-border rounded-lg flex-1 text-center">CV</a>
+      <a href="index.html#contact" class="px-4 py-2 text-sm font-medium bg-text-primary text-bg rounded-lg flex-1 text-center">Get in Touch</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Article -->
+<main class="pt-24 pb-24 md:pt-32 md:pb-32 px-6">
+  <div class="max-w-[800px] mx-auto">
+    <a href="blogs.html" class="inline-flex items-center gap-2 text-text-muted hover:text-accent text-sm font-medium transition-colors duration-200 mb-10">
+      <span>&#8592;</span> Back to Blog
+    </a>
+
+    <header class="mb-16">
+      <div class="flex flex-wrap items-center gap-4 mb-6">
+        <span class="px-3 py-1 text-xs font-medium bg-accent/10 text-accent border border-accent/20 rounded-full uppercase tracking-wider">Machine Learning</span>
+        <time class="text-text-muted text-sm">May 30, 2026</time>
+      </div>
+      <h1 class="font-heading text-3xl md:text-5xl font-bold tracking-tight leading-tight mb-6">What is Machine Learning?</h1>
+      <p class="text-text-secondary text-lg leading-relaxed max-w-2xl">Understanding how computers learn from data and why machine learning powers many of the technologies we use every day.</p>
+    </header>
+
+    <div class="w-full h-64 md:h-[400px] rounded-2xl bg-bg-card mb-16 overflow-hidden border border-border">
+      <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c" alt="Machine Learning Concept" class="w-full h-full object-cover">
+    </div>
+
+    <article class="prose">
+      <p>Machine Learning (ML) is a branch of Artificial Intelligence (AI) that enables computers to learn from data without being explicitly programmed for every task.</p>
+      <p>Traditional software follows fixed rules written by developers. Machine learning takes a different approach. Instead of defining every possible rule, we provide examples and allow the system to discover patterns on its own.</p>
+
+      <h2>A Simple Example</h2>
+      <p>Imagine building a spam email detector.</p>
+      <p>Rather than writing thousands of rules, we can provide the model with examples of spam and non-spam emails. The model learns common patterns and can then classify new emails automatically.</p>
+
+      <h2>How Machine Learning Works</h2>
+      <div class="bg-bg-card border border-border rounded-2xl p-8 my-8">
+        <h3 class="font-heading text-xl font-semibold text-accent mb-6">Three Main Steps</h3>
+        <div class="space-y-5">
+          <div class="flex items-start gap-3">
+            <span class="text-accent mt-0.5 text-lg font-bold">01</span>
+            <span><strong>Collect Data:</strong> Gather examples such as images, text, audio, or numerical records.</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-accent mt-0.5 text-lg font-bold">02</span>
+            <span><strong>Train the Model:</strong> The algorithm learns patterns and relationships from the data.</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-accent mt-0.5 text-lg font-bold">03</span>
+            <span><strong>Make Predictions:</strong> The trained model applies what it learned to new data.</span>
+          </div>
+        </div>
+      </div>
+
+      <h2>Types of Machine Learning</h2>
+      <p><strong>Supervised Learning</strong> uses labeled data to learn relationships between inputs and outputs.</p>
+      <p><strong>Unsupervised Learning</strong> finds hidden patterns in data without labels.</p>
+      <p><strong>Reinforcement Learning</strong> learns through rewards and penalties, much like trial and error.</p>
+
+      <h2>Real-World Applications</h2>
+      <p>Machine learning powers many technologies we use daily:</p>
+      <ul>
+        <li>Netflix recommendations</li>
+        <li>YouTube suggestions</li>
+        <li>Spam email filtering</li>
+        <li>Fraud detection</li>
+        <li>Medical image analysis</li>
+        <li>Voice assistants</li>
+      </ul>
+
+      <h2>Conclusion</h2>
+      <p>Machine Learning is the science of teaching computers to learn from data. By identifying patterns and making predictions, machine learning enables smarter systems that continue to shape industries ranging from healthcare to finance.</p>
+      <p>In future posts, we'll explore Deep Learning, Neural Networks, and the technologies behind modern AI systems like ChatGPT.</p>
+    </article>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="py-12 px-6 border-t border-border">
+  <div class="max-w-content mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+    <div class="flex flex-col items-center md:items-start gap-1">
+      <p class="text-text-primary font-heading font-semibold text-sm">Daniel Willson Velladurai</p>
+      <p class="text-text-muted text-xs">© 2026</p>
+    </div>
+    <div class="flex flex-wrap justify-center gap-6 items-center">
+      <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener noreferrer" class="text-text-muted hover:text-text-primary text-sm transition-colors duration-200">GitHub</a>
+      <a href="https://www.linkedin.com/in/daniel-willson-velladurai-76b17024b/" target="_blank" rel="noopener noreferrer" class="text-text-muted hover:text-text-primary text-sm transition-colors duration-200">LinkedIn</a>
+      <a href="https://scholar.google.com/citations?user=iRLOZa0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="text-text-muted hover:text-text-primary text-sm transition-colors duration-200">Google Scholar</a>
+      <a href="mailto:danielwillson004@gmail.com" class="text-text-muted hover:text-text-primary text-sm transition-colors duration-200">Email</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('hidden');
+  });
+  document.querySelectorAll('#mobile-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    });
+  });
+</script>
+</body>
+</html>

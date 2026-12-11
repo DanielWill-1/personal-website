@@ -9,3 +9,10 @@ vendor/
 *.log
 master.md
 prompt.md
+
+# CV copies that include a phone number: kept on this computer, never published
+archive/daniel_cv-with-phone.pdf
+archive/Daniel-Velladurai-CV.pdf
+/.claude
+/.impeccable
+PRODUCT.md

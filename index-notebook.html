@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e3ede0">
+<title>Daniel Willson Velladurai, research engineer in medical AI</title>
+<meta name="description" content="Research engineer building explainable, multimodal AI for medical imaging. Published in Scientific Reports (Nature Portfolio).">
+<meta property="og:title" content="Daniel Willson Velladurai">
+<meta property="og:description" content="Research engineer building explainable, multimodal AI for medical imaging.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2317261d'/%3E%3Crect x='11' y='5' width='16' height='22' fill='%23e3ede0'/%3E%3Cpath d='M14 12h10M14 17h10' stroke='%2317261d' stroke-width='2'/%3E%3Crect x='14' y='20' width='10' height='4' fill='%232038b8'/%3E%3C/svg%3E">
+
+<!-- Apply the visitor's saved theme before the page paints (same setting the other pages use) -->
+<script>
+  (function () {
+    var root = document.documentElement, saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    root.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+    root.classList.add('js');
+    document.querySelector('meta[name=theme-color]').content = saved === 'dark' ? '#0f1a14' : '#e3ede0';
+  })();
+</script>
+
+<style>
+@font-face {
+  font-family: "Literata";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("fonts/literata-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Literata";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("fonts/literata-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url("fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Spline Sans Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("fonts/spline-sans-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* =====================================================================
+   Lab notebook. One bound book: a dark spine, grid paper, printed form
+   fields, tabs on the edge. Blue ink is kept for results and "you are here".
+   Every line of text sits on a 1.5rem grid (--g).
+
+   Contents
+     1. Tokens        5. Entries and figures      9. Contact and foot
+     2. Base          6. Research                10. Motion
+     3. Book frame    7. Projects                11. Print, high contrast
+     4. Title page    8. About and writing
+   ===================================================================== */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  --g: 1.5rem;                       /* one grid cell; all type and spacing are multiples */
+
+  --paper:   #e3ede0;                /* pale green engineering paper */
+  --sheet:   #f1f6ee;                /* pasted-in sheets (entries, figures) */
+  --grid:    #cddfc9;
+  --grid-2:  #b9d2b5;                /* every fifth line */
+  --ink:     #15241b;
+  --ink-2:   #34493b;
+  --ink-3:   #4a6050;
+  --spine:   #17261d;
+  --on-spine:#d3e4cd;
+  --blue:    #2038b8;                /* ballpoint: results, the current page, focus */
+  --on-blue: #ffffff;
+
+  --display: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --serif:   "Literata", Georgia, "Times New Roman", serif;
+  --mono:    "Spline Sans Mono", ui-monospace, Consolas, "Courier New", monospace;
+
+  --spine-w: 4.5rem;
+  --ml: 1.5rem;                      /* page margins; wider with the spine and tabs */
+  --mr: 1.5rem;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --paper:   #0f1a14;
+  --sheet:   #15241b;
+  --grid:    #18281f;
+  --grid-2:  #223a2c;
+  --ink:     #e1eedb;
+  --ink-2:   #b9cfb4;
+  --ink-3:   #9bb397;
+  --spine:   #070d0a;
+  --on-spine:#cfe1c9;
+  --blue:    #9db0ff;
+  --on-blue: #0b1230;
+  color-scheme: dark;
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-2) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: calc(var(--g) * 5) calc(var(--g) * 5), calc(var(--g) * 5) calc(var(--g) * 5), var(--g) var(--g), var(--g) var(--g);
+  background-position: -1px -1px;
+  color: var(--ink);
+  font: 400 1rem/var(--g) var(--serif);
+  font-optical-sizing: auto;
+  overflow-wrap: break-word;
+}
+h1, h2, h3, h4, h5, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3, h4, h5, p, li, dt, dd { overflow-wrap: anywhere; }
+svg { display: block; flex: none; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+@media (hover: hover) { a:hover { text-decoration-thickness: 2px; } }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+::selection { background: var(--blue); color: var(--on-blue); }
+html { -webkit-tap-highlight-color: color-mix(in srgb, var(--blue) 18%, transparent); }
+a, button, summary { touch-action: manipulation; }
+em { font-style: italic; }
+strong { font-weight: 700; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 50; padding: 0.5rem 1rem; background: var(--ink); color: var(--paper); font: 700 1rem/1.5rem var(--display); }
+.skip-link:focus { top: 1rem; }
+
+.mono, .folio, .chip, .tabs a, .no, time { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- 3. Book frame: spine, edge tabs, phone band ---------- */
+.spine { display: none; }
+.bar {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--g);
+  min-height: 3.5rem; padding: 0 var(--ml);
+  background: var(--spine); color: var(--on-spine);
+}
+.bar .brand { font: 700 1.0625rem/1.5rem var(--display); text-decoration: none; display: inline-flex; align-items: center; min-height: 2.75rem; }
+.bar-tools { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.5rem; }
+.bar .pageno { font: 500 0.8125rem/1.5rem var(--mono); letter-spacing: 0.08em; color: var(--on-spine); }
+.icon-btn, .menu-toggle {
+  display: inline-grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem;
+  background: transparent; color: inherit; border: 2px solid currentColor; cursor: pointer;
+  font: 700 0.875rem/1 var(--display);
+}
+.menu-toggle { padding: 0 0.875rem; }
+.icon-btn svg { width: 1.25rem; height: 1.25rem; }
+.icon-btn .when-dark, :root[data-theme="dark"] .icon-btn .when-light { display: none; }
+:root[data-theme="dark"] .icon-btn .when-dark { display: block; }
+.js .menu-toggle { display: inline-grid; }
+.menu-toggle { display: none; }
+
+/* tabs (the nav): a dropdown on small screens, edge tabs on wide ones */
+.tabs { background: var(--spine); color: var(--on-spine); }
+.tabs ul { display: flex; flex-direction: column; }
+.tabs a {
+  display: flex; align-items: center; min-height: 3rem; padding: 0 var(--ml);
+  font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none;
+}
+.tabs a[aria-current="location"] { background: var(--blue); color: var(--on-blue); }
+html:not(.js) .tabs { padding-bottom: 0.5rem; }
+.js .tabs { display: none; position: fixed; z-index: 29; left: 0; right: 0; top: 3.5rem; max-height: calc(100vh - 3.5rem); max-height: calc(100dvh - 3.5rem); overflow-y: auto; border-top: 1px solid var(--grid-2); }
+.js .tabs.is-open { display: block; }
+.js .menu-toggle { display: inline-grid; }
+
+@media (min-width: 68.75rem) {
+  :root { --ml: 7.5rem; --mr: 9rem; }
+  html { scroll-padding-top: 1.5rem; }
+  .bar, .js .menu-toggle, .menu-toggle { display: none; }
+
+  .spine {
+    position: fixed; z-index: 20; left: 0; top: 0; bottom: 0; width: var(--spine-w);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: calc(var(--g) * 2) 0 var(--g);
+    background: var(--spine); color: var(--on-spine); border-right: 3px solid #000;
+  }
+  :root[data-theme="dark"] .spine { border-right-color: var(--grid-2); }
+  .spine .pageno { font: 500 1rem/var(--g) var(--mono); letter-spacing: 0.08em; }
+  .spine ul { display: grid; gap: 0.25rem; }
+  .spine a, .spine button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: inherit; background: transparent; border: 0; cursor: pointer; }
+  .spine svg { width: 1.25rem; height: 1.25rem; }
+  .spine .icon-btn { border: 2px solid currentColor; margin-bottom: 0.75rem; }
+
+  .tabs, .js .tabs {
+    display: block; position: fixed; z-index: 20; right: 0; top: calc(var(--g) * 5); left: auto; width: 6rem;
+    background: transparent; border: 0; padding: 0; max-height: none; overflow: visible;
+  }
+  .tabs ul { gap: 0.5rem; }
+  .tabs a {
+    background: var(--spine); color: var(--on-spine); min-height: 3rem; padding: 0 0 0 0.75rem;
+    border-radius: 0.375rem 0 0 0.375rem; transition: margin-left 0.2s ease-out, background-color 0.2s ease-out;
+  }
+  .tabs a[aria-current="location"] { margin-left: -0.75rem; padding-left: 1.5rem; }
+  @media (hover: hover) { .tabs a:hover { margin-left: -0.5rem; padding-left: 1.25rem; } .tabs a[aria-current="location"]:hover { margin-left: -0.75rem; } }
+  .tabs .tab-cv { margin-top: var(--g); }
+}
+@media (min-width: 100rem) { html { font-size: 112.5%; } }
+@media (min-width: 125rem) { html { font-size: 125%; } }
+
+/* ---------- 4. Page frame and the title page ---------- */
+main { display: block; }
+.page { margin-inline: var(--ml) var(--mr); max-width: 76rem; padding-block: calc(var(--g) * 2) calc(var(--g) * 3); }
+@media (min-width: 100rem) { .page { max-width: 80rem; } }
+
+/* the page number sits at the foot of each page, as in a bound book */
+.page { border-top: 2px solid var(--ink); }
+#top, footer.page { border-top: 0; }
+.folio { margin-top: calc(var(--g) * 2); text-align: right; font: 500 0.75rem/var(--g) var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
+
+p, li, dd { text-wrap: pretty; }
+h1, h2, h3, h4 { overflow-wrap: break-word; font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 5.2vw, 4.75rem); line-height: 1; letter-spacing: -0.035em; font-weight: 800; }
+h2 { font-size: clamp(2.25rem, 3.6vw, 3rem); line-height: calc(var(--g) * 2); }
+h3 { font-size: 1.5rem; line-height: calc(var(--g) * 1.25); font-weight: 700; letter-spacing: -0.01em; }
+h4 { font-size: 1.125rem; line-height: var(--g); font-weight: 700; letter-spacing: 0; }
+
+/* Title page: the name, then the lead paper as one wide pasted sheet. On a phone the paper comes before the small print. */
+.title-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--g); padding-top: var(--g);
+  grid-template-areas: "name" "role" "lead" "intro"; }
+.title-page > * { min-width: 0; }
+.title-page h1 { grid-area: name; align-self: end; }
+.field-role { grid-area: role; }
+.role { font: 400 1.5rem/calc(var(--g) * 1.5) var(--serif); max-width: 24em; }
+.intro { grid-area: intro; }
+.field { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0 var(--g); margin: 0; padding: 0.75rem 0; border-top: 2px solid var(--ink); }
+.field-status { border-top-width: 1px; border-bottom: 2px solid var(--ink); }
+.field dt { font: 500 0.75rem/calc(var(--g) * 1.5) var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
+.field dd { margin: 0; }
+@media (max-width: 40rem) {
+  .field { grid-template-columns: minmax(0, 1fr); }
+  .field dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .field-status { border-top-width: 2px; }
+}
+.note { color: var(--ink-2); max-width: 32rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: var(--g); }
+@media (min-width: 68.75rem) {
+  .title-page { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 0 calc(var(--g) * 2.5); padding-top: calc(var(--g) * 1.5);
+    grid-template-areas: "name role" "name intro" "lead lead"; }
+  .title-page .lead { margin-top: calc(var(--g) * 2); }
+}
+
+.lead { margin-top: 0; grid-area: lead; grid-template-columns: minmax(0, 1fr); display: grid; gap: calc(var(--g) * 1.5) calc(var(--g) * 2.5); padding: var(--g); }
+@media (min-width: 68.75rem) { .lead { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); padding: calc(var(--g) * 1.5) calc(var(--g) * 2); } }
+.lead .fig { border: 0; background: transparent; padding: 0; align-self: center; }
+.lead h2 { margin-top: calc(var(--g) * 0.5); }
+.lead .summary, .lead .tags, .lead .authors { margin-top: 0.75rem; }
+.lead .actions { margin-top: 0.75rem; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.25rem;
+  background: var(--ink); color: var(--paper); border: 2px solid var(--ink);
+  font: 700 1rem/1.25rem var(--display); text-decoration: none; cursor: pointer;
+}
+.btn svg { width: 1rem; height: 1rem; }
+.btn-quiet { background: transparent; color: var(--ink); }
+@media (hover: hover) { .btn:hover { background: var(--ink-2); border-color: var(--ink-2); color: var(--paper); } .btn-quiet:hover { background: var(--sheet); color: var(--ink); border-color: var(--ink); } }
+
+/* ---------- 5. Entries (pasted-in sheets), status marks, figures ---------- */
+.entry { min-width: 0; background: var(--sheet); border: 2px solid var(--ink); padding: calc(var(--g) * 1.5); margin-top: calc(var(--g) * 2); }
+.entry h2, .entry h3, .entry h4 { margin-top: var(--g); font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; text-wrap: pretty; }
+.entry h2, .entry h3 { font-size: 1.5rem; line-height: calc(var(--g) * 1.5); }
+.entry h4 { font-size: 1.25rem; line-height: calc(var(--g) * 1.25); }
+.venue { margin-top: 0.5rem; font: 400 0.8125rem/var(--g) var(--mono); color: var(--ink-2); }
+.summary { margin-top: var(--g); }
+.authors { margin-top: var(--g); font-size: 0.9375rem; color: var(--ink-2); }
+.authors strong { color: var(--ink); }
+.entry .actions { margin-top: var(--g); }
+
+.chip {
+  display: inline-block; padding: 0 0.5rem; border: 2px solid currentColor; vertical-align: middle;
+  font-size: 0.75rem; font-weight: 600; line-height: 1.25rem; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap;
+}
+.chip-published { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip-accepted { color: var(--ink); border-style: dashed; }
+.chip-review { color: var(--ink); }
+.chip-prep { color: var(--ink-3); border-style: dotted; }
+.chip-role { color: var(--ink); }
+.chip-active { color: var(--ink); }
+
+.res { font-family: var(--mono); font-weight: 600; font-size: 0.9375em; color: var(--blue); white-space: nowrap; }
+.doi { margin-top: 0.125rem; font: 400 0.8125rem/var(--g) var(--mono); color: var(--ink-2); overflow-wrap: anywhere; }
+.tags { display: flex; flex-wrap: wrap; margin-top: var(--g); font: 400 0.8125rem/var(--g) var(--mono); color: var(--ink-2); }
+.tags li + li::before { content: "/"; margin-inline: 0.625rem; color: var(--ink-3); }
+
+.fig { container-type: inline-size; position: relative; background: var(--sheet); border: 2px solid var(--ink); padding: calc(var(--g) * 1.5) calc(var(--g) * 1.25) var(--g); --fg: 0.75rem; }
+.fig-body { display: grid; justify-items: center; }
+.fig figcaption { margin-top: calc(var(--g) * 1.5); padding-top: 0.5rem; border-top: 2px solid var(--ink); font: 400 0.8125rem/var(--g) var(--mono); color: var(--ink-2); }
+.n {
+  min-width: 0; width: 100%; max-width: 15rem; padding: 0.375rem 0.75rem; background: var(--paper); border: 2px solid var(--ink);
+  text-align: center; font: 600 0.9375rem/1.25rem var(--display); overflow-wrap: break-word;
+}
+.n small { display: block; margin-top: 0.125rem; font: 400 0.75rem/1.125rem var(--mono); color: var(--ink-2); }
+.n-in { border-style: dashed; }
+.n-out { border-color: var(--blue); border-width: 3px; padding-block: calc(0.375rem - 1px); color: var(--blue); background: var(--sheet); transition: border-color 0.5s ease-out 0.7s, color 0.5s ease-out 0.7s; }
+.branch { display: grid; width: 100%; gap: var(--fg); }
+.branch.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.branch.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.branch .n { max-width: none; }
+.w { display: block; width: 2px; height: var(--g); background: var(--ink); }
+.fork { display: grid; width: 100%; gap: var(--fg); }
+.fork.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fork.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fk { position: relative; height: var(--g); }
+.fk::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; background: var(--ink); }
+.fk::after { content: ""; position: absolute; top: 0; left: calc(var(--fg) / -2); right: calc(var(--fg) / -2); height: 2px; background: var(--ink); }
+.fork.up .fk::after { top: auto; bottom: 0; }
+.fk:first-child::after { left: calc(50% - 1px); }
+.fk:last-child::after { right: calc(50% - 1px); }
+.fork.c1 .fk::after { display: none; }
+
+/* when a figure is too narrow for three side-by-side boxes, they stack with their own wires */
+@container (max-width: 21rem) {
+  .branch.c3, .branch.c2 { grid-template-columns: 1fr; gap: var(--g); }
+  .branch .n { position: relative; }
+  .branch .n + .n::before { content: ""; position: absolute; left: calc(50% - 1px); bottom: 100%; width: 2px; height: var(--g); background: var(--ink); }
+  .fork.c3, .fork.c2 { display: none; }
+}
+
+/* the one authored moment: when a figure comes into view, its result box is inked blue */
+@media (prefers-reduced-motion: no-preference) {
+  .js .fig:not(.is-inked) .n-out { border-color: var(--ink); color: var(--ink); }
+}
+
+/* ---------- 6. Research ---------- */
+.lede { margin-top: var(--g); max-width: 36rem; color: var(--ink-2); }
+.focus { display: grid; gap: calc(var(--g) * 1.5) calc(var(--g) * 2); margin-top: calc(var(--g) * 2); }
+@media (min-width: 52rem) { .focus { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.focus div { padding-top: 0.5rem; background: linear-gradient(var(--ink), var(--ink)) left top / 100% 2px no-repeat; }
+.focus dt { margin-top: 0.5rem; font: 700 1.125rem/var(--g) var(--display); }
+.focus dd { margin-top: 0.5rem; color: var(--ink-2); font-size: 0.9375rem; }
+
+.sub { margin-top: calc(var(--g) * 3); font: 600 0.8125rem/var(--g) var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+.cross { margin-top: var(--g); color: var(--ink-2); }
+.pair { display: grid; gap: calc(var(--g) * 2); margin-top: var(--g); }
+@media (min-width: 50rem) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pair .entry { margin-top: 0; display: flex; flex-direction: column; }
+.pair .entry > .chip { align-self: flex-start; }
+.pair .fig { margin-bottom: calc(var(--g) * 1.5); border: 0; background: transparent; padding: 0; }
+.pair .entry .actions { margin-top: auto; padding-top: var(--g); }
+.pair .entry .authors { margin-top: var(--g); }
+
+.pubs-group { display: grid; gap: var(--g) calc(var(--g) * 2); padding-top: var(--g); margin-top: var(--g); background: linear-gradient(var(--ink), var(--ink)) left top / 100% 1px no-repeat; }
+@media (min-width: 50rem) { .pubs-group { grid-template-columns: 11rem minmax(0, 1fr); } }
+.pubs li + li { margin-top: var(--g); }
+.pubs h4 { font: 600 1.0625rem/var(--g) var(--serif); letter-spacing: 0; }
+.pubs-group h3 { font: inherit; letter-spacing: 0; margin: 0; }
+.pubs .venue { margin-top: 0.25rem; }
+.pubs .authors { margin-top: 0.25rem; }
+.pubs .note { margin-top: 0.25rem; font-size: 0.9375rem; color: var(--ink-2); }
+.pubs-group-prep h4 { font-size: 1rem; font-weight: 500; }
+
+/* ---------- 7. Projects: a ledger; open one line to read its entry ---------- */
+.ledger { margin-top: calc(var(--g) * 2); background: linear-gradient(var(--ink), var(--ink)) left top / 100% 2px no-repeat; }
+.ledger details { background: linear-gradient(var(--ink), var(--ink)) left bottom / 100% 1px no-repeat; }
+.ledger summary {
+  display: grid; grid-template-columns: minmax(0, 1fr) 2.75rem; align-items: center; gap: 0 var(--g);
+  grid-template-areas: "name chev" "desc chev" "chip chev";
+  min-height: calc(var(--g) * 3); padding-block: 0.75rem; cursor: pointer; list-style: none;
+}
+@media (min-width: 44rem) {
+  .ledger summary { grid-template-columns: minmax(0, 1fr) auto 2.75rem; grid-template-areas: "name chip chev" "desc chip chev"; }
+}
+.ledger .pname { grid-area: name; margin: 0; } .ledger .pdesc { grid-area: desc; }
+.ledger .pchip { grid-area: chip; margin-top: 0.25rem; } .ledger .pchip:empty { display: none; } .ledger .chev { grid-area: chev; }
+@media (min-width: 44rem) { .ledger .pchip { margin-top: 0; } }
+.ledger summary::-webkit-details-marker { display: none; }
+.ledger .pname { font: 700 1.25rem/calc(var(--g) * 1.25) var(--display); letter-spacing: -0.01em; text-wrap: pretty; }
+.ledger .pdesc { color: var(--ink-2); font-size: 0.9375rem; }
+.ledger .chev { position: relative; width: 2.75rem; height: 2.75rem; }
+.ledger .chev::before, .ledger .chev::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0.875rem; height: 2px; margin: -1px 0 0 -0.4375rem; background: currentColor; }
+.ledger .chev::after { transform: rotate(90deg); transition: transform 0.2s ease-out; }
+.ledger details[open] .chev::after { transform: rotate(0deg); }
+@media (hover: hover) { .ledger summary:hover .pname { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 2px; } }
+.ledger details[open] .pname { color: var(--blue); }
+.js .ledger:has(details[open]) details:not([open]) .pname { color: var(--ink-2); font-weight: 600; }
+.ledger summary { padding-left: 0; }
+.chip, .btn { max-width: 100%; overflow-wrap: anywhere; }
+.ledger .chip, .pubs .chip { white-space: normal; }
+.ledger .chip { margin-right: 0.25rem; }
+.ledger summary > * { min-width: 0; }
+.ledger summary:focus-visible { outline-offset: -3px; }
+
+.dossier { display: grid; gap: calc(var(--g) * 1.5) calc(var(--g) * 2.5); padding: var(--g) 0 calc(var(--g) * 2); }
+@media (min-width: 56rem) { .dossier { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }
+.dossier .lede { margin-top: 0; color: var(--ink); }
+.dossier .links { margin-top: var(--g); display: flex; flex-wrap: wrap; gap: 0 var(--g); }
+.dossier .links a, .contact-list a { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; font-weight: 600; }
+.dossier .links svg, .contact-list svg, .btn svg { width: 1em; height: 1em; }
+.features div + div { margin-top: var(--g); }
+.features dt { font: 700 1rem/var(--g) var(--display); }
+.features dd { color: var(--ink-2); font-size: 0.9375rem; }
+.more-title { margin-top: calc(var(--g) * 3); }
+.more-link { margin-top: var(--g); }
+.more-link a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-weight: 600; }
+.more-link svg { width: 1.25rem; height: 1.25rem; }
+
+/* ---------- 8. About and writing ---------- */
+.about-grid { display: grid; gap: calc(var(--g) * 2.5) calc(var(--g) * 3); margin-top: calc(var(--g) * 2); }
+@media (min-width: 60rem) { .about-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); } }
+.bio p + p { margin-top: var(--g); }
+.bio { font-size: 1.0625rem; max-width: 38rem; }
+.log li { padding-top: 0.5rem; background: linear-gradient(var(--ink), var(--ink)) left top / 100% 2px no-repeat; }
+.log li + li { margin-top: calc(var(--g) * 1.5); }
+.log .when { margin-top: 0.5rem; font: 500 0.8125rem/var(--g) var(--mono); color: var(--ink-2); letter-spacing: 0.04em; }
+.log h3 { margin-top: 0; font-size: 1.25rem; line-height: calc(var(--g) * 1.25); }
+.log p:not(.when) { margin-top: 0.5rem; color: var(--ink-2); font-size: 0.9375rem; }
+.table { margin-top: var(--g); background: linear-gradient(var(--ink), var(--ink)) left top / 100% 2px no-repeat; }
+.table div { display: grid; gap: 0 var(--g); padding-block: 0.5rem; background: linear-gradient(var(--grid-2), var(--grid-2)) left bottom / 100% 1px no-repeat; }
+@media (min-width: 44rem) { .table div { grid-template-columns: 12rem minmax(0, 1fr); } }
+.table dt { font: 700 0.9375rem/var(--g) var(--display); }
+.table dd { color: var(--ink-2); font-size: 0.9375rem; }
+
+.posts { margin-top: calc(var(--g) * 2); background: linear-gradient(var(--ink), var(--ink)) left top / 100% 2px no-repeat; }
+.posts li { display: grid; gap: 0.25rem var(--g); padding-block: var(--g); background: linear-gradient(var(--ink), var(--ink)) left bottom / 100% 1px no-repeat; }
+@media (min-width: 44rem) { .posts li { grid-template-columns: 10rem minmax(0, 1fr); } }
+.posts time { font-size: 0.8125rem; color: var(--ink-2); }
+.posts h3 { font: 600 1.375rem/calc(var(--g) * 1.25) var(--serif); letter-spacing: -0.01em; }
+.posts p { color: var(--ink-2); font-size: 0.9375rem; margin-top: 0.25rem; }
+
+/* ---------- 9. Contact and the foot ---------- */
+.contact > p:not(.folio) { max-width: 34rem; margin-top: var(--g); font-size: 1.125rem; }
+.email { overflow-wrap: anywhere; max-width: 100%; display: inline-block; margin-top: var(--g); font: 800 clamp(1.5rem, 4.6vw, 3.25rem)/calc(var(--g) * 2) var(--display); letter-spacing: -0.03em; text-decoration-thickness: 3px; text-underline-offset: 0.18em; }
+.contact-list { display: flex; flex-wrap: wrap; gap: 0 calc(var(--g) * 1.5); margin-top: var(--g); }
+
+.colophon { margin-top: calc(var(--g) * 2); padding: var(--g) 0 calc(var(--g) * 2); background: linear-gradient(var(--ink), var(--ink)) left top / 100% 2px no-repeat; font: 400 0.8125rem/var(--g) var(--mono); }
+.colophon-inner { display: grid; gap: var(--g) calc(var(--g) * 2); }
+@media (min-width: 52rem) { .colophon-inner { grid-template-columns: 1.4fr 1fr 1fr; } }
+.colophon h2 { font: 600 0.75rem/var(--g) var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+.colophon ol { margin-top: 0.25rem; }
+.colophon ol a { display: flex; justify-content: space-between; gap: var(--g); min-height: 2rem; align-items: center; text-decoration: none; background: linear-gradient(var(--grid-2), var(--grid-2)) left bottom / 100% 1px no-repeat; }
+@media (hover: hover) { .colophon ol a:hover span:first-child { text-decoration: underline; } }
+.colophon dl div { display: flex; justify-content: space-between; gap: var(--g); }
+.colophon p { margin-top: 0.25rem; }
+.colophon .back { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 0.5rem; }
+
+/* ---------- Touch: bigger invisible hit areas for text links ---------- */
+@media (pointer: coarse) {
+  .authors a, .venue a, .pubs h4 a, .cross a, .note a, .colophon a { position: relative; }
+  .pubs h4 a::before, .cross a::before { content: ""; position: absolute; inset: -0.75rem -0.4rem; }
+  .colophon ol a { min-height: 2.75rem; }
+}
+
+@media (max-width: 40rem) {
+  .page { padding-block: calc(var(--g) * 1.5) calc(var(--g) * 2); }
+  .title-page { padding-top: 0; }
+  .lead h2 { font-size: 1.3125rem; line-height: calc(var(--g) * 1.25); }
+  .role { font-size: 1.3125rem; line-height: calc(var(--g) * 1.25); }
+}
+
+
+/* ---------- 10. Motion ---------- */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+:target:not(.page) { scroll-margin-top: 5rem; }
+
+/* ---------- 11. Print, high contrast ---------- */
+@media (forced-colors: active) {
+  .w, .fk::before, .fk::after { forced-color-adjust: none; background: CanvasText; }
+  .tabs a[aria-current="location"] { outline: 3px solid Highlight; outline-offset: -3px; }
+  .n-out { border-color: Highlight; }
+  .tabs a, .tab-cv { border: 1px solid CanvasText; }
+  .chev::before, .chev::after { forced-color-adjust: none; background: CanvasText; }
+}
+@page { margin: 14mm; }
+@media print {
+  :root, :root[data-theme="dark"] { --paper:#fff; --sheet:#fff; --grid:#fff; --grid-2:#fff; --ink:#111; --ink-2:#333; --ink-3:#444; --blue:#1d33a8; color-scheme: light; }
+  body { background: #fff; font-size: 10.5pt; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .n-out { border-color: var(--blue) !important; color: var(--blue) !important; }
+  .lead { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--g); padding: var(--g); }
+  .title-page { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "role" "intro" "lead"; }
+  #top { break-inside: auto; padding-block: 0 8mm; }
+  .title-page { padding-top: 0; }
+  .lead .btn { background: #fff; color: #111; border: 1.5px solid #111; padding: 0 0.5rem; min-height: 0; display: inline; }
+  .lead .btn svg { display: none; }
+  .bar, .spine, .tabs, .skip-link, .intro .actions, .more-link { display: none !important; }
+  .page { margin: 0; max-width: none; padding-block: 8mm; }
+  .page, .entry, .fig, .ledger details, .pubs li, .pair .entry, .log li { break-inside: avoid; }
+  h2, h3, h4, .folio, .sub { break-after: avoid; }
+  #projects { break-before: page; }
+  .ledger .chev { display: none; }
+  .pubs h4 a[href^="http"]::after, .dossier .links a[href^="http"]::after, .contact-list a[href^="http"]::after, .entry a[href^="http"]::after {
+    content: " (" attr(href) ")"; font: 400 0.8em var(--mono); color: var(--ink-3); overflow-wrap: anywhere;
+  }
+  .dossier .links svg, .contact-list svg { display: none; }
+}
+</style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1Zm1.8 13.1H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></symbol>
+  <symbol id="i-scholar" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 0 10.5l4.9 3.3A8 8 0 0 1 12 9.6a8 8 0 0 1 7.1 4.2L24 10.5 12 2Zm0 9.2a6.4 6.4 0 1 0 0 12.8 6.4 6.4 0 0 0 0-12.8Z"/></symbol>
+  <symbol id="i-orcid" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24ZM8.3 17.4H6.8V7.6h1.5v9.8ZM7.5 6.4a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm3 1.2h3.7c3.5 0 5.1 2.5 5.1 4.9 0 2.6-2 4.9-5.1 4.9h-3.7V7.6Zm1.5 1.3V16h2.1c3 0 3.7-2.3 3.7-3.5 0-2-1.3-3.6-3.8-3.6h-2Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6.5L21 7"/></g></symbol>
+  <symbol id="i-external" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M6 3.5H3.5v9h9V10M9 3h4v4M12.8 3.2 7.5 8.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M8 2.5v8M4.5 7.2 8 10.7l3.5-3.5M3 13.5h10"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Phone and tablet: a slim band. Wide screens: the spine on the left and tabs on the right edge. -->
+<header class="bar">
+  <a class="brand" href="#top">Daniel Velladurai</a>
+  <div class="bar-tools">
+    <span class="pageno" aria-hidden="true">p.<span data-pageno>001</span></span>
+    <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme">
+      <svg class="when-light" aria-hidden="true"><use href="#i-moon"/></svg>
+      <svg class="when-dark" aria-hidden="true"><use href="#i-sun"/></svg>
+    </button>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  </div>
+</header>
+
+<div class="spine">
+  <span class="pageno" aria-hidden="true" data-pageno>001</span>
+  <div>
+    <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme">
+      <svg class="when-light" aria-hidden="true"><use href="#i-moon"/></svg>
+      <svg class="when-dark" aria-hidden="true"><use href="#i-sun"/></svg>
+    </button>
+    <ul aria-label="Profiles">
+      <li><a href="https://github.com/DanielWill-1" title="GitHub" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg><span class="sr-only">GitHub</span></a></li>
+      <li><a href="https://scholar.google.com/citations?user=iRLOZa0AAAAJ&amp;hl=en" title="Google Scholar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-scholar"/></svg><span class="sr-only">Google Scholar</span></a></li>
+      <li><a href="https://www.linkedin.com/in/daniel-willson-76b17024b/" title="LinkedIn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg><span class="sr-only">LinkedIn</span></a></li>
+      <li><a href="https://orcid.org/0009-0008-1379-8716" title="ORCID" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-orcid"/></svg><span class="sr-only">ORCID</span></a></li>
+      <li><a href="mailto:danielwillson004@gmail.com" title="Email"><svg aria-hidden="true"><use href="#i-mail"/></svg><span class="sr-only">Email</span></a></li>
+    </ul>
+  </div>
+</div>
+
+<nav class="tabs" id="site-nav" aria-label="Main">
+  <ul>
+    <li><a href="#about" data-for="about">About</a></li>
+    <li><a href="#research" data-for="research">Research</a></li>
+    <li><a href="#projects" data-for="projects">Projects</a></li>
+    <li><a href="#writing" data-for="writing">Writing</a></li>
+    <li><a href="#contact" data-for="contact">Contact</a></li>
+    <li><a class="tab-cv" href="daniel_cv.pdf" download="Daniel-Willson-Velladurai-CV.pdf">CV</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+
+<!-- =====================================================================
+     PAGE 001  Title page: the name, and the lead paper as the first entry
+     ===================================================================== -->
+<section class="page" id="top" data-page="001" data-tab="" aria-labelledby="hero-name">
+
+  <div class="title-page">
+    <h1 id="hero-name">Daniel Willson Velladurai</h1>
+    <dl class="field field-role"><dt>Role</dt><dd class="role">Research engineer building explainable, multimodal AI for medical imaging.</dd></dl>
+    <dl class="field field-status intro"><dt>Status</dt><dd class="note">I recently graduated in AI and machine learning from Alliance University. I publish research, and I also <a href="#projects">build working software</a>.</dd></dl>
+
+    <article class="entry lead" id="paper-dfu" aria-labelledby="paper-dfu-title">
+      <div>
+        <span class="chip chip-published">Published</span>
+        <h2 class="entry-title" id="paper-dfu-title">An AI-driven Framework for Diabetic Foot Ulcer Classification, Segmentation, and Depth Estimation</h2>
+        <p class="venue"><em>Scientific Reports</em> (Nature Portfolio), 2026</p>
+        <p class="doi">doi:10.1038/s41598-026-52864-2</p>
+        <div class="actions">
+          <a class="btn" href="https://doi.org/10.1038/s41598-026-52864-2" target="_blank" rel="noopener">Read the paper <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+        </div>
+        <p class="summary">One explainable pipeline classifies a foot ulcer, segments it, estimates its depth and writes a clinical report. It reached <span class="res">96.86%</span> classification accuracy and <span class="res">98.97%</span> ROC-AUC on the hold-out test set.</p>
+        <ul class="tags" aria-label="Key methods"><li>EfficientNet-B0</li><li>U-Net</li><li>MiDaS</li><li>Grad-CAM</li><li>LIME</li></ul>
+        <p class="authors">S. Debnath, <strong>D. W. Velladurai</strong> et al.</p>
+      </div>
+
+      <figure class="fig is-inked" aria-label="Pipeline: a foot photograph goes to classification, segmentation and depth estimation, which are explained and combined into a clinical report.">
+        <div class="fig-body">
+          <div class="n n-in">Foot ulcer photograph</div>
+          <i class="w" aria-hidden="true"></i>
+          <div class="fork c3" aria-hidden="true"><i class="fk"></i><i class="fk"></i><i class="fk"></i></div>
+          <div class="branch c3">
+            <div class="n">Classify<small>EfficientNet-B0</small></div>
+            <div class="n">Segment<small>U-Net</small></div>
+            <div class="n">Depth<small>MiDaS</small></div>
+          </div>
+          <div class="fork c3 up" aria-hidden="true"><i class="fk"></i><i class="fk"></i><i class="fk"></i></div>
+          <i class="w" aria-hidden="true"></i>
+          <div class="n">Explain<small>Grad-CAM and LIME</small></div>
+          <i class="w" aria-hidden="true"></i>
+          <div class="n n-out">Clinical report</div>
+        </div>
+        <figcaption>Fig. 1 · Pipeline schematic of this paper. Dashed box: input. Blue box: result.</figcaption>
+      </figure>
+    </article>
+  </div>
+  <p class="folio">Page 001</p>
+</section>
+
+<!-- =====================================================================
+     PAGE 002  About
+     ===================================================================== -->
+<section class="page" id="about" data-page="002" data-tab="about" aria-labelledby="about-title">
+  <h2 id="about-title">About</h2>
+
+  <div class="about-grid">
+    <div class="bio">
+      <p>I’m Daniel, a research engineer working on medical imaging. My work has centred on diabetic complications: assessing foot ulcers from photographs, and grading retinopathy from fundus and OCT images.</p>
+      <p>I care about explanations as much as accuracy. A prediction a clinician can’t inspect is hard to act on, so I use methods such as Grad-CAM and LIME to show what a model was looking at.</p>
+      <p>I studied Computer Science and Engineering (AI and machine learning) at Alliance University, and since 2025 I have been a volunteer research assistant at its Center of Excellence in Computer Vision.</p>
+      <p>I’m working towards multimodal AI that reads different kinds of medical images together and explains its reasoning, so that clinicians have good grounds to trust it or question it.</p>
+    </div>
+
+    <ol class="log" aria-label="Education and research experience">
+      <li>
+        <p class="when">June 2025 to present</p>
+        <h3>Volunteer Research Assistant</h3>
+        <p>Center of Excellence in Computer Vision, Alliance University. Advisor: Dr. Saswati Debnath.</p>
+        <p>Foot ulcer segmentation and multimodal retinal analysis. I have also mentored junior researchers in experiment design and model training.</p>
+      </li>
+      <li>
+        <p class="when">August 2022 to August 2026</p>
+        <h3>B.Tech, Computer Science and Engineering</h3>
+        <p>Artificial Intelligence and Machine Learning, Alliance University, Bengaluru.</p>
+      </li>
+    </ol>
+  </div>
+
+  <h3 class="sub" id="skills">Skills</h3>
+  <dl class="table">
+    <div><dt>Machine learning</dt><dd>PyTorch, TensorFlow, pandas, NumPy, Matplotlib</dd></div>
+    <div><dt>Languages</dt><dd>Python, C/C++, SQL, JavaScript, TypeScript, HTML/CSS, R</dd></div>
+    <div><dt>Web and APIs</dt><dd>React, Node.js, Express.js, FastAPI, Flask, Django</dd></div>
+    <div><dt>Databases</dt><dd>PostgreSQL, MongoDB, SQLite</dd></div>
+    <div><dt>Cloud and tools</dt><dd>Google Cloud, Azure, Firebase, Supabase, Docker, Kubernetes, GitHub Actions, Git, Postman</dd></div>
+  </dl>
+
+  <h3 class="sub" id="certifications">Certifications</h3>
+  <dl class="table">
+    <div><dt>CertNexus</dt><dd><a href="https://coursera.org/share/070a437aa4f0befd7e1e202d0877a901" target="_blank" rel="noopener">Certified Artificial Intelligence Practitioner</a></dd></div>
+    <div><dt>IBM</dt><dd><a href="https://coursera.org/share/fcd3171eed1af08c33884bbba24d8d0f" target="_blank" rel="noopener">Machine Learning with Python</a></dd></div>
+    <div><dt>ABB</dt><dd><a href="https://stem.org/blockchain/186203067/" target="_blank" rel="noopener">Robot operation and programming (GoFa cobot material handling, OmniCore)</a>, April 2026</dd></div>
+  </dl>
+  <p class="folio">Page 002</p>
+</section>
+
+<!-- =====================================================================
+     PAGE 003  Research: focus areas and the other two featured papers
+     ===================================================================== -->
+<section class="page" id="research" data-page="003" data-tab="research" aria-labelledby="research-title">
+  <h2 id="research-title">Research</h2>
+  <p class="lede">I work on models that read medical images and can show a clinician why they reached an answer.</p>
+
+  <dl class="focus">
+    <div>
+      <dt>Medical AI</dt>
+      <dd>Deep learning for disease diagnosis, prognosis and treatment planning from multimodal healthcare data.</dd>
+    </div>
+    <div>
+      <dt>Computer vision</dt>
+      <dd>Architectures for medical image analysis: anomaly detection, segmentation and feature extraction.</dd>
+    </div>
+    <div>
+      <dt>Explainable AI</dt>
+      <dd>Interpretable reasons behind clinical predictions, so practitioners have grounds to trust or question them.</dd>
+    </div>
+  </dl>
+
+  <h3 class="sub">Featured papers</h3>
+  <p class="cross">The first featured paper, in <em>Scientific Reports</em>, is the entry on <a href="#paper-dfu">page 001</a>.</p>
+
+  <div class="pair">
+    <article class="entry" id="paper-mamba" aria-labelledby="paper-mamba-title">
+      <figure class="fig" aria-label="Pipeline: a foot ulcer image goes through a hybrid Mamba and U-Net++ model, which outlines the wound.">
+        <div class="fig-body">
+          <div class="n n-in">Foot ulcer image</div>
+          <i class="w" aria-hidden="true"></i>
+          <div class="n">Long-range spatial context<small>Mamba</small></div>
+          <i class="w" aria-hidden="true"></i>
+          <div class="n">Nested multi-scale fusion<small>U-Net++</small></div>
+          <i class="w" aria-hidden="true"></i>
+          <div class="n n-out">Wound outline</div>
+        </div>
+        <figcaption>Fig. 2 · Pipeline schematic. Dashed box: input. Blue box: result.</figcaption>
+      </figure>
+      <span class="chip chip-published">Published</span>
+      <p class="venue"><em>Discover Applied Sciences</em>, 2026</p>
+      <h3 id="paper-mamba-title">Hybrid Mamba and UNet++ Framework for Robust Diabetic Foot Ulcer Segmentation</h3>
+      <p class="summary">Combines Mamba with U-Net++ to segment foot ulcers, reaching Dice scores of <span class="res">0.9140</span> on FUSC2021 and <span class="res">0.8427</span> on DFUC2022, ahead of standard U-Net and U-Net++.</p>
+      <ul class="tags" aria-label="Key methods"><li>Mamba</li><li>U-Net++</li><li>Segmentation</li></ul>
+      <p class="authors"><strong>D. W. Velladurai</strong>, R. Venkatesan, S. Debnath, J. Kishore, V. Tiwari</p>
+      <div class="actions">
+        <a class="btn btn-quiet" href="https://link.springer.com/article/10.1007/s42452-026-09128-5" target="_blank" rel="noopener">Read the paper <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+      </div>
+    </article>
+
+    <article class="entry" id="paper-retina" aria-labelledby="paper-retina-title">
+      <figure class="fig" aria-label="Pipeline: fundus images and OCT scans pass through a hybrid vision transformer with two-level feature fusion to give a retinopathy stage.">
+        <div class="fig-body">
+          <div class="branch c2">
+            <div class="n n-in">Fundus image</div>
+            <div class="n n-in">OCT scan</div>
+          </div>
+          <div class="fork c2 up" aria-hidden="true"><i class="fk"></i><i class="fk"></i></div>
+          <i class="w" aria-hidden="true"></i>
+          <div class="n">Hybrid Vision Transformer<small>CNN detail with Transformer attention</small></div>
+          <i class="w" aria-hidden="true"></i>
+          <div class="n">Dual-level feature fusion<small>Works with unpaired data</small></div>
+          <i class="w" aria-hidden="true"></i>
+          <div class="n n-out">Retinopathy stage</div>
+        </div>
+        <figcaption>Fig. 3 · Pipeline schematic. Dashed boxes: inputs. Blue box: result.</figcaption>
+      </figure>
+      <span class="chip chip-accepted">Accepted</span>
+      <p class="venue">CVR 2026</p>
+      <h3 id="paper-retina-title">Multimodal Fusion of Fundus Images and OCT using Hybrid Vision Transformers</h3>
+      <p class="summary">Stages diabetic retinopathy from fundus images and OCT scans without needing them to be paired, reaching a quadratic weighted kappa of <span class="res">0.822</span>.</p>
+      <ul class="tags" aria-label="Key methods"><li>Hybrid ViT</li><li>Fundus + OCT</li><li>Multimodal fusion</li></ul>
+      <p class="authors"><strong>D. W. Velladurai</strong>, Akshay N., Tharini G., Nazmil Noushad, Revathi T.</p>
+    </article>
+  </div>
+  <p class="folio">Page 003</p>
+</section>
+
+<!-- =====================================================================
+     PAGE 004  All publications, grouped by status
+     To add a paper, copy one <li> into the right group.
+     ===================================================================== -->
+<section class="page" id="publications" data-page="004" data-tab="research" aria-labelledby="publications-title">
+  <h2 id="publications-title">All publications</h2>
+
+  <div class="pubs-group">
+    <h3><span class="chip chip-published">Published</span></h3>
+    <ol class="pubs">
+      <li>
+        <h4><a href="https://doi.org/10.1038/s41598-026-52864-2" target="_blank" rel="noopener">An AI-driven Framework for Diabetic Foot Ulcer Classification, Segmentation, and Depth Estimation</a></h4>
+        <p class="venue"><em>Scientific Reports</em> (Nature Portfolio), 2026</p>
+        <p class="authors">S. Debnath, <strong>D. W. Velladurai</strong> et al.</p>
+      </li>
+      <li>
+        <h4><a href="https://link.springer.com/article/10.1007/s42452-026-09128-5" target="_blank" rel="noopener">Hybrid Mamba and UNet++ Framework for Robust Diabetic Foot Ulcer Segmentation</a></h4>
+        <p class="venue"><em>Discover Applied Sciences</em>, vol. 8, article 1135, 2026</p>
+        <p class="authors"><strong>D. W. Velladurai</strong>, R. Venkatesan, S. Debnath, J. Kishore, V. Tiwari</p>
+      </li>
+      <li>
+        <h4><a href="https://link.springer.com/chapter/10.1007/978-3-032-31230-3_1" target="_blank" rel="noopener">Gesture to Speech for Regional Language</a></h4>
+        <p class="venue">MIND 2025, CCIS 2981, Springer Nature, 2026</p>
+        <p class="authors">S. Debnath, M. Senbagavalli, <strong>D. W. Velladurai</strong>, P. V. Gunakimath</p>
+      </li>
+    </ol>
+  </div>
+
+  <div class="pubs-group">
+    <h3><span class="chip chip-accepted">Accepted</span></h3>
+    <ol class="pubs">
+      <li>
+        <h4><a href="#paper-retina">Multimodal Fusion of Fundus Images and OCT using Hybrid Vision Transformers</a></h4>
+        <p class="venue">CVR 2026 (Lecture Notes in Networks and Systems, Springer)</p>
+        <p class="authors"><strong>D. W. Velladurai</strong>, Akshay N., Tharini G., Nazmil Noushad, Revathi T.</p>
+      </li>
+      <li>
+        <h4>Hybrid ResNet50–Xception Framework for Diabetic Foot Ulcer Classification</h4>
+        <p class="venue">AICTA 2025 (Lecture Notes in Networks and Systems, Springer)</p>
+        <p class="authors"><strong>D. W. Velladurai</strong>, S. Debnath, K. Ramalakshmi, R. Radha</p>
+      </li>
+    </ol>
+  </div>
+
+  <div class="pubs-group">
+    <h3><span class="chip chip-review">Under review</span></h3>
+    <ol class="pubs">
+      <li>
+        <h4>Adaptive Few-Shot Learning for Surface Defect Detection using Hybrid Vision Transformers</h4>
+        <p class="venue"><em>Signal, Image and Video Processing</em> (Springer)</p>
+        <p class="authors"><strong>D. W. Velladurai</strong>, G. Manasa, Asha Kurian</p>
+      </li>
+    </ol>
+  </div>
+
+  <div class="pubs-group pubs-group-prep">
+    <h3><span class="chip chip-prep">In preparation</span></h3>
+    <ol class="pubs">
+      <li>
+        <h4>A Hybrid Deep Learning Framework for Multi-Class Diabetic Foot Ulcer Classification</h4>
+        <p class="venue">2025</p>
+        <p class="note">A hybrid EfficientNetB3 and Transformer architecture inside a complete computer-aided diagnosis pipeline.</p>
+        <p class="authors"><strong>D. W. Velladurai</strong> et al.</p>
+      </li>
+      <li>
+        <h4>A Deep Learning Framework for Skin Cancer Segmentation and Multi-Class Classification</h4>
+        <p class="venue">AICTA 2026, coming soon</p>
+        <p class="authors"><strong>D. W. Velladurai</strong> et al.</p>
+      </li>
+      <li>
+        <h4>Iris–Fingerprint Based Biometric Authentication using Adaptive Feature-Level Fusion</h4>
+        <p class="venue">AICTA 2026, coming soon</p>
+        <p class="authors"><strong>D. W. Velladurai</strong> et al.</p>
+      </li>
+    </ol>
+  </div>
+  <p class="folio">Page 004</p>
+</section>
+
+<!-- =====================================================================
+     PAGE 005  Projects: a ledger. Open a line to read the entry.
+     To add a project, copy one <details> and keep its id unique.
+     ===================================================================== -->
+<section class="page" id="projects" data-page="005" data-tab="projects" aria-labelledby="projects-title">
+  <h2 id="projects-title">Projects</h2>
+  <p class="lede">Software I have designed and built. Open any line to read more about it.</p>
+
+  <div class="ledger" data-ledger>
+
+    <details id="project-hobbyistt" open>
+      <summary>
+        <h3 class="pname">Hobbyistt</h3>
+        <span class="pdesc">Communities and events for hobbies.</span>
+        <span class="pchip"><span class="chip chip-role">Co-founder</span></span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="dossier">
+        <div>
+          <p class="lede">A web app for people with hobbies: join communities, share posts, and find, host and sign up for events. I’m one of its co-founders.</p>
+          <ul class="tags" aria-label="Built with"><li>React</li><li>TypeScript</li><li>Supabase</li><li>Firebase</li></ul>
+          <p class="links"><a href="https://hobbyistt.com" target="_blank" rel="noopener">Visit hobbyistt.com <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+        </div>
+        <dl class="features">
+          <div><dt>Communities for every hobby</dt><dd>Hubs group communities by hobby. Each community can be public, approval-only or private.</dd></div>
+          <div><dt>Events from start to finish</dt><dd>Find events by search or calendar, register, or host your own and see who is coming.</dd></div>
+          <div><dt>A feed to talk in</dt><dd>Posts with pictures and link previews, replies, reactions and notifications.</dd></div>
+          <div><dt>Moderation built in</dt><dd>Members can report posts, and community staff and site admins review them.</dd></div>
+        </dl>
+      </div>
+    </details>
+
+    <details id="ghostledger" open>
+      <summary>
+        <h3 class="pname">GhostLedger</h3>
+        <span class="pdesc">A local-first personal finance platform.</span>
+        <span class="pchip"><span class="chip chip-active">Active development</span></span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="dossier">
+        <div>
+          <p class="lede">A local-first personal finance platform focused on privacy, speed and a developer-first architecture.</p>
+          <ul class="tags" aria-label="Built with"><li>TypeScript</li><li>React</li><li>Express</li><li>SQLite</li></ul>
+          <p class="links"><a href="https://github.com/DanielWill-1/Finance-Expense-Tracker" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+        </div>
+        <dl class="features">
+          <div><dt>Your data stays with you</dt><dd>Runs locally on SQLite with Drizzle ORM, and ships with Docker Compose.</dd></div>
+          <div><dt>Imports that clean themselves up</dt><dd>Multi-bank CSV import with format detection, categorisation, exact and fuzzy duplicate detection, and rollback.</dd></div>
+          <div><dt>A tested API underneath</dt><dd>36 REST endpoints for transactions, accounts, analytics and recurring expenses, with 28 backend tests.</dd></div>
+          <div><dt>Built-in assistant</dt><dd>An AI assistant whose conversations persist between sessions.</dd></div>
+        </dl>
+      </div>
+    </details>
+
+    <details id="project-audentra" open>
+      <summary>
+        <h3 class="pname">Audentra Voice Form</h3>
+        <span class="pdesc">Fill in forms by speaking.</span>
+        <span class="pchip"></span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="dossier">
+        <div>
+          <p class="lede">A web app for filling in forms by voice, with reusable forms and templates.</p>
+          <ul class="tags" aria-label="Built with"><li>Django</li><li>HTMX</li><li>JavaScript</li><li>Supabase</li></ul>
+          <p class="links">
+            <a href="https://github.com/DanielWill-1/Audentra" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+            <a href="https://audentra.onrender.com" target="_blank" rel="noopener">Live demo <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+          </p>
+        </div>
+        <dl class="features">
+          <div><dt>Fill by voice</dt><dd>Build a form once, reuse it, and fill it in by speaking.</dd></div>
+          <div><dt>Private to your account</dt><dd>Recent forms are saved with Supabase. You can view them, export them as JSON or delete them.</dd></div>
+          <div><dt>Searchable history</dt><dd>An activity log you can search and filter.</dd></div>
+          <div><dt>Speech services are opt-in</dt><dd>Groq and Google Cloud speech need your consent. Without them the app runs in a mock mode.</dd></div>
+        </dl>
+      </div>
+    </details>
+
+    <details id="project-ghostlink" open>
+      <summary>
+        <h3 class="pname">GhostLink</h3>
+        <span class="pdesc">End-to-end encrypted, peer-to-peer chat.</span>
+        <span class="pchip"><span class="chip chip-active">Work in progress</span></span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="dossier">
+        <div>
+          <p class="lede">An experimental chat app where messages go straight between two browsers and nothing is kept.</p>
+          <ul class="tags" aria-label="Built with"><li>TypeScript</li><li>React</li><li>WebRTC</li><li>Web Crypto</li></ul>
+          <p class="links"><a href="https://github.com/DanielWill-1/QR-Encrypted-Chat-Room" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+        </div>
+        <dl class="features">
+          <div><dt>Encrypted end to end</dt><dd>Messages travel over WebRTC data channels using ECDH P-256, HKDF-SHA-256 and AES-GCM-256.</dd></div>
+          <div><dt>Invite with a QR code</dt><dd>Connect through a signalling server, or negotiate the connection by hand.</dd></div>
+          <div><dt>Built to disappear</dt><dd>No persistent storage, and you can destroy a session at any time.</dd></div>
+        </dl>
+      </div>
+    </details>
+
+    <details id="project-comic" open>
+      <summary>
+        <h3 class="pname">Auto Comic Translator</h3>
+        <span class="pdesc">Translates comics on your own machine.</span>
+        <span class="pchip"></span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="dossier">
+        <div>
+          <p class="lede">Translates Korean, Japanese and Chinese comics locally and lays the English over the page.</p>
+          <ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>PaddleOCR</li><li>MarianMT</li></ul>
+          <p class="links"><a href="https://github.com/DanielWill-1/auto-comic-translator" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+        </div>
+        <dl class="features">
+          <div><dt>Runs on your machine</dt><dd>Self-hosted text recognition and neural translation.</dd></div>
+          <div><dt>Works in the browser</dt><dd>A Chromium extension adds overlays and follows the reading order.</dd></div>
+          <div><dt>Much faster on Chinese</dt><dd>Picking the OCR model automatically cut a benchmark sample from 49.6 to 15.0 seconds.</dd></div>
+        </dl>
+      </div>
+    </details>
+
+    <details id="project-diabetes" open>
+      <summary>
+        <h3 class="pname">Diabetes Prediction Pipeline</h3>
+        <span class="pdesc">A machine learning service, from training to deployment.</span>
+        <span class="pchip"></span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="dossier">
+        <div>
+          <p class="lede">An end-to-end pipeline that trains diabetes prediction models and serves them as an API.</p>
+          <ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>Docker</li><li>Terraform</li></ul>
+          <p class="links"><a href="https://github.com/DanielWill-1/End-to-End-Prediction-Pipeline-with-CI-CD--IaC--and-Automated-Model-Retraining" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+        </div>
+        <dl class="features">
+          <div><dt>Models</dt><dd>Random Forest and XGBoost, served through a FastAPI REST API.</dd></div>
+          <div><dt>Automated delivery</dt><dd>CI/CD workflows, Docker containers and Terraform deployment to Google Cloud Run.</dd></div>
+          <div><dt>Keeps itself current</dt><dd>Automated preprocessing, model training and monitoring.</dd></div>
+        </dl>
+      </div>
+    </details>
+  </div>
+
+  <h3 class="sub more-title" id="other-projects">Other projects</h3>
+  <div class="ledger" data-ledger aria-labelledby="other-projects">
+
+    <details id="project-email" open>
+      <summary>
+        <h4 class="pname">Email Summarization</h4>
+        <span class="pdesc">Privacy-focused email summaries.</span>
+        <span class="pchip"></span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="dossier">
+        <div>
+          <p class="lede">Summarises your email with AI, with privacy in mind.</p>
+          <ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>Gmail API</li><li>LLMs</li></ul>
+          <p class="links"><a href="https://github.com/DanielWill-1" target="_blank" rel="noopener">GitHub profile <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+        </div>
+        <dl class="features">
+          <div><dt>Secure sign-in</dt><dd>Connects to Gmail using OAuth2.</dd></div>
+          <div><dt>AI summaries</dt><dd>Language models turn emails into short summaries.</dd></div>
+        </dl>
+      </div>
+    </details>
+
+    <details id="project-spotify" open>
+      <summary>
+        <h4 class="pname">Spotify Music Recommender</h4>
+        <span class="pdesc">Music picked from your listening habits.</span>
+        <span class="pchip"></span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="dossier">
+        <div>
+          <p class="lede">A machine learning system that recommends Spotify music based on what you listen to.</p>
+          <ul class="tags" aria-label="Built with"><li>Python</li><li>scikit-learn</li><li>Pandas</li><li>Spotify API</li></ul>
+          <p class="links"><a href="https://github.com/DanielWill-1" target="_blank" rel="noopener">GitHub profile <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+        </div>
+        <dl class="features">
+          <div><dt>Personal recommendations</dt><dd>Built from your own listening preferences.</dd></div>
+          <div><dt>The toolkit</dt><dd>scikit-learn for the model, with pandas, NumPy and Matplotlib for the data.</dd></div>
+        </dl>
+      </div>
+    </details>
+
+    <details id="project-fsa" open>
+      <summary>
+        <h4 class="pname">FSA Simulator</h4>
+        <span class="pdesc">Watch finite automata run.</span>
+        <span class="pchip"></span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="dossier">
+        <div>
+          <p class="lede">An interactive simulator for finite state automata.</p>
+          <ul class="tags" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <p class="links"><a href="https://github.com/DanielWill-1" target="_blank" rel="noopener">GitHub profile <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+        </div>
+        <dl class="features">
+          <div><dt>Both kinds</dt><dd>Supports deterministic and nondeterministic automata.</dd></div>
+          <div><dt>See it move</dt><dd>State transitions are shown visually.</dd></div>
+        </dl>
+      </div>
+    </details>
+
+    <details id="project-stock" open>
+      <summary>
+        <h4 class="pname">Stock Maintenance</h4>
+        <span class="pdesc">Inventory management with admin workflows.</span>
+        <span class="pchip"></span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="dossier">
+        <div>
+          <p class="lede">A system for keeping track of stock and products.</p>
+          <ul class="tags" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <p class="links"><a href="https://github.com/DanielWill-1" target="_blank" rel="noopener">GitHub profile <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+        </div>
+        <dl class="features">
+          <div><dt>Product tracking</dt><dd>Add, view, update and delete stock records.</dd></div>
+          <div><dt>Admin workflows</dt><dd>Tools for the person running the inventory.</dd></div>
+        </dl>
+      </div>
+    </details>
+  </div>
+
+  <p class="more-link"><a href="https://github.com/DanielWill-1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg> More on GitHub</a></p>
+  <p class="folio">Page 005</p>
+</section>
+
+<!-- =====================================================================
+     PAGE 006  Writing. Add new posts at the top of this list.
+     ===================================================================== -->
+<section class="page" id="writing" data-page="006" data-tab="writing" aria-labelledby="writing-title">
+  <h2 id="writing-title">Writing</h2>
+
+  <ul class="posts">
+    <li>
+      <time datetime="2026-05-30">30 May 2026</time>
+      <div>
+        <h3><a href="blog1.html">What is Machine Learning?</a></h3>
+        <p>An introduction to how computers learn from data and power the intelligent systems we use every day.</p>
+      </div>
+    </li>
+  </ul>
+  <p class="folio">Page 006</p>
+</section>
+
+<!-- =====================================================================
+     PAGE 007  Contact
+     ===================================================================== -->
+<section class="page contact" id="contact" data-page="007" data-tab="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">Let’s talk</h2>
+  <p>If you’re working on medical imaging or explainable AI, or have a research position or role in mind, I’d be glad to hear from you.</p>
+  <a class="email" href="mailto:danielwillson004@gmail.com">danielwillson004@<wbr>gmail.com</a>
+  <ul class="contact-list">
+    <li><a href="https://github.com/DanielWill-1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg> GitHub</a></li>
+    <li><a href="https://scholar.google.com/citations?user=iRLOZa0AAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-scholar"/></svg> Google Scholar</a></li>
+    <li><a href="https://www.linkedin.com/in/daniel-willson-76b17024b/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a></li>
+    <li><a href="https://orcid.org/0009-0008-1379-8716" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-orcid"/></svg> ORCID</a></li>
+    <li><a href="https://arxiv.org/a/danWill123" target="_blank" rel="noopener">arXiv <svg aria-hidden="true"><use href="#i-external"/></svg></a></li>
+  </ul>
+  <p class="folio">Page 007</p>
+</section>
+
+</main>
+
+<!-- =====================================================================
+     FOOT: the contents and the record. Update the date when you change the page.
+     ===================================================================== -->
+<footer class="page">
+  <div class="colophon">
+    <div class="colophon-inner">
+      <nav aria-labelledby="contents-title">
+        <h2 id="contents-title">Contents</h2>
+        <ol>
+          <li><a href="#top"><span>Title page, lead paper</span><span class="no">001</span></a></li>
+          <li><a href="#about"><span>About</span><span class="no">002</span></a></li>
+          <li><a href="#research"><span>Research and featured papers</span><span class="no">003</span></a></li>
+          <li><a href="#publications"><span>All publications</span><span class="no">004</span></a></li>
+          <li><a href="#projects"><span>Projects</span><span class="no">005</span></a></li>
+          <li><a href="#writing"><span>Writing</span><span class="no">006</span></a></li>
+          <li><a href="#contact"><span>Contact</span><span class="no">007</span></a></li>
+        </ol>
+      </nav>
+      <div>
+        <h2>Publications</h2>
+        <dl>
+          <div><dt>Published</dt><dd>3</dd></div>
+          <div><dt>Accepted</dt><dd>2</dd></div>
+          <div><dt>Under review</dt><dd>1</dd></div>
+          <div><dt>In preparation</dt><dd>3</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h2>Book</h2>
+        <p>© 2026 Daniel Willson Velladurai</p>
+        <p>Last updated <time datetime="2026-12-11">11 December 2026</time></p>
+        <a class="back" href="#top">Back to the first page</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Theme (shares the setting the other pages use) ---- */
+  var COLORS = { light: '#e3ede0', dark: '#0f1a14' };
+  var meta = document.querySelector('meta[name=theme-color]');
+  var toggles = document.querySelectorAll('.theme-toggle');
+  function applyTheme(t) {
+    root.dataset.theme = t;
+    if (meta) meta.content = COLORS[t];
+    toggles.forEach(function (b) { b.setAttribute('aria-label', 'Switch to ' + (t === 'dark' ? 'light' : 'dark') + ' theme'); });
+  }
+  applyTheme(root.dataset.theme);
+  toggles.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  });
+
+  /* ---- Menu on small screens ---- */
+  var nav = document.getElementById('site-nav');
+  var menu = document.querySelector('.menu-toggle');
+  function isOpen() { return nav.classList.contains('is-open'); }
+  function setOpen(open) {
+    nav.classList.toggle('is-open', open);
+    menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  menu.addEventListener('click', function () {
+    var open = !isOpen();
+    setOpen(open);
+    if (open) nav.querySelector('a').focus();
+  });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  nav.addEventListener('focusout', function (e) {
+    if (isOpen() && e.relatedTarget && !nav.contains(e.relatedTarget) && e.relatedTarget !== menu) setOpen(false);
+  });
+  document.addEventListener('click', function (e) {
+    if (isOpen() && !nav.contains(e.target) && !menu.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen()) { setOpen(false); menu.focus(); }
+  });
+
+  /* ---- Which page you are on: the tabs and the page number ---- */
+  var sections = [].slice.call(document.querySelectorAll('[data-page]'));
+  var links = [].slice.call(nav.querySelectorAll('a[data-for]'));
+  var numbers = [].slice.call(document.querySelectorAll('[data-pageno]'));
+  var lastKey = null, ticking = false;
+  function spy() {
+    ticking = false;
+    var line = window.innerHeight * 0.35, cur = sections[0];
+    sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) cur = s; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = sections[sections.length - 1];
+    if (cur.id === lastKey) return;
+    lastKey = cur.id;
+    links.forEach(function (a) {
+      if (a.dataset.for === cur.dataset.tab) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+    numbers.forEach(function (n) { n.textContent = cur.dataset.page; });
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  window.addEventListener('resize', spy);
+  spy();
+
+  /* ---- Ink the result box once, when a figure comes into view ---- */
+  var figs = [].slice.call(document.querySelectorAll('.fig'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-inked'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    figs.forEach(function (f) { io.observe(f); });
+  } else {
+    figs.forEach(function (f) { f.classList.add('is-inked'); });
+  }
+
+  /* ---- Projects: one open at a time, the first by default ---- */
+  var ledgers = [].slice.call(document.querySelectorAll('[data-ledger]'));
+  var all = [].slice.call(document.querySelectorAll('[data-ledger] details'));
+  function closeOthers(keep) {
+    all.forEach(function (d) { if (d !== keep) d.open = false; });
+  }
+  function openFromHash() {
+    var t = location.hash && document.getElementById(location.hash.slice(1));
+    var d = t && t.closest && t.closest('details[data-x], [data-ledger] details');
+    if (d) { closeOthers(d); d.open = true; return true; }
+    return false;
+  }
+  if (!openFromHash()) closeOthers(all[0]);
+  var busy = false;
+  all.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (busy || !d.open) return;
+      busy = true; closeOthers(d); busy = false;
+    });
+  });
+  window.addEventListener('hashchange', function () {
+    if (openFromHash()) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+  });
+  var saved = [];
+  window.addEventListener('beforeprint', function () { saved = all.map(function (d) { return d.open; }); all.forEach(function (d) { d.open = true; }); });
+  window.addEventListener('afterprint', function () { all.forEach(function (d, i) { d.open = saved[i]; }); });
+})();
+</script>
+</body>
+</html>
