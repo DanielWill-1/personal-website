@@ -1,6 +1,6 @@
 ---
 name: Daniel Willson Velladurai, personal website
-description: Two designs live here. The live site (H&E scan-line, styles.css) and a standalone lab-notebook page (index-notebook.html, not linked from the live site).
+description: Two designs live here. The live site (H&E scan-line, styles.css) and a standalone lab-notebook page (archive/index-notebook.html, not linked from the live site).
 colors:
   live-bg: "#f6f6f9"
   live-surface: "#ffffff"
@@ -95,7 +95,7 @@ components:
     padding: "0 0.5rem"
 ---
 
-> **Two designs, one file.** Part 1 (everything from "Design notes" down to "Other files") describes the live site: `index.html`, `blogs.html`, `blog1.html`, `styles.css`. Part 2 (from "Design System: Lab Notebook" onward) describes `index-notebook.html`, a separate standalone page that the live site does not link to. Frontmatter tokens prefixed `live-` belong to Part 1, `notebook-` to Part 2. Do not mix them: the notebook's green paper and blue ink must not leak into the live site, and the live site's pink accent must not appear in the notebook.
+> **Two designs, one file.** Part 1 (everything from "Design notes" down to "Other files") describes the live site: `index.html`, `blogs.html`, `blog1.html`, `styles.css`. Part 2 (from "Design System: Lab Notebook" onward) describes `archive/index-notebook.html`, a separate standalone page that the live site does not link to. Frontmatter tokens prefixed `live-` belong to Part 1, `notebook-` to Part 2. Do not mix them: the notebook's green paper and blue ink must not leak into the live site, and the live site's pink accent must not appear in the notebook.
 
 # Design notes
 
@@ -152,7 +152,8 @@ and smooth scrolling. The last two are off for visitors who ask for reduced moti
 | Add a publication | Copy an `<li>` in the right `pub-group` |
 | Add a project | Copy one `<article data-project>` and one `<li class="project">`, with matching id and href |
 | Add a blog post | Copy `blog1.html`, then add an `<li>` to the list in `blogs.html` and `index.html`. With two or more posts, delete `hidden` from the "All writing" link in `index.html` |
-| Replace the CV | Overwrite `daniel_cv.pdf` (take your phone number out first) |
+| Replace the research CV | Overwrite `daniel_cv.pdf` (take your phone number out first) |
+| Replace the software resume | Overwrite `daniel_resume_swe.pdf` (take your phone number out first) |
 | "Last updated" date | `index.html`, footer |
 
 ## Theme
@@ -182,15 +183,16 @@ The cards are in two lists: main projects first, then "Other projects". Card nam
 ## Other files
 
 - `blogs.html` lists your posts and `blog1.html` is the first post. Both share `styles.css`.
-- `archive/` holds your previous site (homepage and blog pages), old CVs and old scripts.
-  Nothing links to it.
+- `archive/` holds earlier versions of the site, the unused lab-notebook design and old scripts.
+  Nothing links to it. Old CVs (`archive/*.pdf`) and private notes (`archive/notes/`) stay on
+  your computer: `.gitignore` keeps them from being published.
 
 
 ---
 
-# Design System: Lab Notebook (`index-notebook.html`)
+# Design System: Lab Notebook (`archive/index-notebook.html`)
 
-Recorded from the shipped file: inline CSS in `index-notebook.html`, fonts in `fonts/`. It is a single self-contained page with its own tokens and its own theme (`data-theme`, same `localStorage` key `theme` as the live site). `index.html` is unchanged and remains the live site.
+Recorded from the shipped file: inline CSS in `archive/index-notebook.html`, fonts in `fonts/`. It is a single self-contained page with its own tokens and its own theme (`data-theme`, same `localStorage` key `theme` as the live site). `index.html` is unchanged and remains the live site.
 
 ## Overview
 

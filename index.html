@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f6f9">   <!-- colours the phone's browser bar; kept in step with the theme by script -->
-  <title>Daniel Willson Velladurai, medical AI researcher</title>
-  <meta name="description" content="AI researcher building explainable, multimodal AI for medical imaging. Published in Scientific Reports (Nature Portfolio).">
-  <meta property="og:title" content="Daniel Willson Velladurai">
-  <meta property="og:description" content="AI researcher building explainable, multimodal AI for medical imaging.">
+  <title>Daniel Willson Velladurai — Software Engineer &amp; AI Researcher</title>
+  <meta name="description" content="Daniel Willson Velladurai — Software Engineer &amp; AI Researcher">
+  <meta property="og:title" content="Daniel Willson Velladurai — Software Engineer &amp; AI Researcher">
+  <meta property="og:description" content="Software engineer and AI researcher building full-stack products and explainable medical AI.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231d1938'/%3E%3Cpath d='M5 16h20m-5-5 6 5-6 5' fill='none' stroke='%23ff7dab' stroke-width='2.6'/%3E%3C/svg%3E">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <!-- Apply the visitor's saved theme before the page paints (prevents a flash) -->
   <script>
@@ -78,14 +80,18 @@
 
   <div class="hero-text">
     <h1 id="hero-name">Daniel Willson Velladurai</h1>
-    <p class="hero-statement">Research engineer building explainable, multimodal AI for medical imaging.</p>
-    <p class="hero-sub">I recently graduated in AI and machine learning from Alliance University. I publish research, and I also <a href="#projects">build working software</a>.</p>
+    <p class="hero-statement">Software engineer and AI researcher building full-stack products and explainable medical AI.</p>
+    <p class="hero-sub">I’m a Computer Science &amp; Engineering graduate from Alliance University. I build full-stack web applications, backend APIs, and peer-reviewed computer vision models.</p>
 
     <div class="hero-actions">
       <a class="button button-primary" href="#research">View research</a>
       <a class="button" href="#projects">View projects</a>
+      <!-- Two PDFs, both next to this file: daniel_resume_swe.pdf (1-page resume) and daniel_cv.pdf (full CV) -->
+      <a class="button" href="daniel_resume_swe.pdf" download="Daniel-Willson-Velladurai-Resume.pdf">
+        <svg aria-hidden="true"><use href="#i-download"/></svg> Resume (SWE)
+      </a>
       <a class="button" href="daniel_cv.pdf" download="Daniel-Willson-Velladurai-CV.pdf">
-        <svg aria-hidden="true"><use href="#i-download"/></svg> Download CV
+        <svg aria-hidden="true"><use href="#i-download"/></svg> CV (Research)
       </a>
     </div>
 
@@ -136,7 +142,8 @@
 
   <div class="about-grid">
     <div class="bio">
-      <p>I’m Daniel, an AI researcher working on medical imaging. My work has centred on diabetic complications: assessing foot ulcers from photographs, and grading retinopathy from fundus and OCT images.</p>
+      <p>I’m Daniel, a software engineer and AI researcher. I build web platforms end to end, from the interface to the Python or TypeScript code behind it. Two examples are <a href="#project-hobbyistt">Hobbyistt</a>, a live community and events platform I co-founded and lead development on, and <a href="#project-audentra">Audentra</a>, which fills in forms by voice.</p>
+      <p>In research, I develop multimodal deep learning pipelines for medical imaging. My work has centred on diabetic complications: assessing foot ulcers from photographs, and grading retinopathy from fundus and OCT images.</p>
       <p>I care about explanations as much as accuracy. A prediction a clinician can’t inspect is hard to act on, so I use methods such as Grad-CAM and LIME to show what a model was looking at.</p>
       <p>I studied Computer Science and Engineering (AI and machine learning) at Alliance University, and since 2025 I have been a volunteer research assistant at its Center of Excellence in Computer Vision.</p>
       <p>I’m working towards multimodal AI that reads different kinds of medical images together and explains its reasoning, so that clinicians have good grounds to trust it or question it.</p>
@@ -289,7 +296,8 @@
   </div>
 
   <!-- ===== Full publication list, grouped by status =====
-       To add a paper, copy one <li> into the right group. -->
+       To add a paper, copy one <li> into the right group.
+       Only published, accepted and under-review papers are listed. -->
   <h3 class="sub-title" id="publications">All publications</h3>
 
   <div class="pub-group">
@@ -340,27 +348,6 @@
     </ol>
   </div>
 
-  <div class="pub-group pub-group-prep">
-    <h4><span class="status status-prep">In preparation</span></h4>
-    <ol class="pubs">
-      <li>
-        <h5>A Hybrid Deep Learning Framework for Multi-Class Diabetic Foot Ulcer Classification</h5>
-        <p class="venue">2025</p>
-        <p class="note">A hybrid EfficientNetB3 and Transformer architecture inside a complete computer-aided diagnosis pipeline.</p>
-        <p class="authors"><strong>D. W. Velladurai</strong> et al.</p>
-      </li>
-      <li>
-        <h5>A Deep Learning Framework for Skin Cancer Segmentation and Multi-Class Classification</h5>
-        <p class="venue">AICTA 2026, coming soon</p>
-        <p class="authors"><strong>D. W. Velladurai</strong> et al.</p>
-      </li>
-      <li>
-        <h5>Iris–Fingerprint Based Biometric Authentication using Adaptive Feature-Level Fusion</h5>
-        <p class="venue">AICTA 2026, coming soon</p>
-        <p class="authors"><strong>D. W. Velladurai</strong> et al.</p>
-      </li>
-    </ol>
-  </div>
 </section>
 
 <!-- =====================================================================
@@ -379,9 +366,10 @@
   <div class="showcase">
     <article class="flagship" id="project-hobbyistt" data-project tabindex="-1" aria-labelledby="project-hobbyistt-name">
       <div class="flagship-intro">
-        <p class="paper-meta"><span class="status status-role">Co-founder</span></p>
+        <p class="paper-meta"><span class="status status-role">Co-founder and lead developer</span> <span>May 2025 to present</span></p>
         <h3 id="project-hobbyistt-name">Hobbyistt</h3>
-        <p class="flagship-lede">A web app for people with hobbies: join communities, share posts, and find, host and sign up for events. I’m one of its co-founders.</p>
+        <p class="flagship-lede">A live platform where hobbyists join communities, post, and host or attend events. I lead development and have made about 125 of its 149 commits, working with a small team.</p>
+        <!-- When you have real figures, add them here, for example: "Used by N people, with N events hosted." -->
         <ul class="tags" aria-label="Built with"><li>React</li><li>TypeScript</li><li>Supabase</li><li>Firebase</li></ul>
         <p class="links">
           <a href="https://hobbyistt.com" target="_blank" rel="noopener">Visit hobbyistt.com <svg aria-hidden="true"><use href="#i-external"/></svg></a>
@@ -389,20 +377,20 @@
       </div>
       <dl class="features">
         <div>
-          <dt>Communities for every hobby</dt>
-          <dd>Hubs group communities by hobby. Each community can be public, approval-only or private.</dd>
+          <dt>Communities, events and spaces</dt>
+          <dd>Join public, approval-only or private communities, post, host and register for events, and request bookings at local hobby spaces.</dd>
         </div>
         <div>
-          <dt>Events from start to finish</dt>
-          <dd>Find events by search or calendar, register, or host your own and see who is coming.</dd>
+          <dt>Ticketing from booking to the door</dt>
+          <dd>Guest booking, timed seat holds, QR tickets, confirmation emails and camera check-in. Razorpay checkout and refunds are validated in test mode.</dd>
         </div>
         <div>
-          <dt>A feed to talk in</dt>
-          <dd>Posts with pictures and link previews, replies, reactions and notifications.</dd>
+          <dt>A serverless backend, with tests</dt>
+          <dd>Supabase and PostgreSQL with 60+ migrations, 16 Edge Functions and row-level security for each role. 900+ automated tests cover access rules, functions and browser flows.</dd>
         </div>
         <div>
-          <dt>Moderation built in</dt>
-          <dd>Members can report posts, and community staff and site admins review them.</dd>
+          <dt>Security and privacy</dt>
+          <dd>Firebase sign-in, Cloudflare Turnstile, rate limiting, reporting and moderation. Event analytics ask for consent and store no IP addresses.</dd>
         </div>
       </dl>
     </article>
@@ -414,7 +402,7 @@
         <p class="flagship-lede">A local-first personal finance platform focused on privacy, speed and a developer-first architecture.</p>
         <ul class="tags" aria-label="Built with"><li>TypeScript</li><li>React</li><li>Express</li><li>SQLite</li></ul>
         <p class="links">
-          <a href="https://github.com/DanielWill-1/Finance-Expense-Tracker" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+          <a href="https://github.com/DanielWill-1/GhostLedger" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a>
         </p>
       </div>
       <dl class="features">
@@ -428,7 +416,7 @@
         </div>
         <div>
           <dt>A tested API underneath</dt>
-          <dd>36 REST endpoints for transactions, accounts, analytics and recurring expenses, with 28 backend tests.</dd>
+          <dd>47 REST endpoints for transactions, accounts, analytics and recurring expenses, with 80 backend tests.</dd>
         </div>
         <div>
           <dt>Built-in assistant</dt>
@@ -440,7 +428,7 @@
     <article class="flagship" id="project-audentra" data-project tabindex="-1" aria-labelledby="project-audentra-name">
       <div class="flagship-intro">
         <h3 id="project-audentra-name">Audentra Voice Form</h3>
-        <p class="flagship-lede">A web app for filling in forms by voice, with reusable forms and templates.</p>
+        <p class="flagship-lede">A web app for filling in forms by voice, with reusable forms and templates. The hosted version is a demo and can take a minute to wake up.</p>
         <ul class="tags" aria-label="Built with"><li>Django</li><li>HTMX</li><li>JavaScript</li><li>Supabase</li></ul>
         <p class="links">
           <a href="https://github.com/DanielWill-1/Audentra" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a>
@@ -474,7 +462,7 @@
         <p class="flagship-lede">An experimental chat app where messages go straight between two browsers and nothing is kept.</p>
         <ul class="tags" aria-label="Built with"><li>TypeScript</li><li>React</li><li>WebRTC</li><li>Web Crypto</li></ul>
         <p class="links">
-          <a href="https://github.com/DanielWill-1/QR-Encrypted-Chat-Room" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+          <a href="https://github.com/DanielWill-1/GhostLink" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a>
         </p>
       </div>
       <dl class="features">
@@ -495,11 +483,11 @@
 
     <article class="flagship" id="project-comic" data-project tabindex="-1" aria-labelledby="project-comic-name">
       <div class="flagship-intro">
-        <h3 id="project-comic-name">Auto Comic Translator</h3>
-        <p class="flagship-lede">Translates Korean, Japanese and Chinese comics locally and lays the English over the page.</p>
+        <h3 id="project-comic-name">Inkshift</h3>
+        <p class="flagship-lede">A comic translator that reads Korean, Japanese and Chinese pages on your own computer and lays the English over the page.</p>
         <ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>PaddleOCR</li><li>MarianMT</li></ul>
         <p class="links">
-          <a href="https://github.com/DanielWill-1/auto-comic-translator" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+          <a href="https://github.com/DanielWill-1/Inkshift" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a>
         </p>
       </div>
       <dl class="features">
@@ -521,7 +509,7 @@
     <article class="flagship" id="project-diabetes" data-project tabindex="-1" aria-labelledby="project-diabetes-name">
       <div class="flagship-intro">
         <h3 id="project-diabetes-name">Diabetes Prediction Pipeline</h3>
-        <p class="flagship-lede">An end-to-end pipeline that trains diabetes prediction models and serves them as an API.</p>
+        <p class="flagship-lede">A learning project in MLOps: what happens after a model is trained, from retraining to serving it as an API.</p>
         <ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>Docker</li><li>Terraform</li></ul>
         <p class="links">
           <a href="https://github.com/DanielWill-1/End-to-End-Prediction-Pipeline-with-CI-CD--IaC--and-Automated-Model-Retraining" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a>
@@ -529,16 +517,16 @@
       </div>
       <dl class="features">
         <div>
-          <dt>Models</dt>
-          <dd>Random Forest and XGBoost, served through a FastAPI REST API.</dd>
+          <dt>The model</dt>
+          <dd>A Random Forest tuned with grid search, served through a FastAPI REST API.</dd>
         </div>
         <div>
           <dt>Automated delivery</dt>
-          <dd>CI/CD workflows, Docker containers and Terraform deployment to Google Cloud Run.</dd>
+          <dd>A GitHub Actions workflow builds a Docker image and is set up to deploy it to Google Cloud Run with Terraform.</dd>
         </div>
         <div>
-          <dt>Keeps itself current</dt>
-          <dd>Automated preprocessing, model training and monitoring.</dd>
+          <dt>Retrains when the data changes</dt>
+          <dd>Pushing new training data triggers the workflow: retrain, rebuild, redeploy and smoke-test.</dd>
         </div>
       </dl>
     </article>
@@ -546,20 +534,20 @@
     <article class="flagship" id="project-email" data-project tabindex="-1" aria-labelledby="project-email-name">
       <div class="flagship-intro">
         <h3 id="project-email-name">Email Summarization</h3>
-        <p class="flagship-lede">Summarises your email with AI, with privacy in mind.</p>
-        <ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>Gmail API</li><li>LLMs</li></ul>
+        <p class="flagship-lede">Turns Gmail messages into short summaries, using a language model that runs on your own computer.</p>
+        <ul class="tags" aria-label="Built with"><li>Python</li><li>PyTorch</li><li>Hugging Face</li><li>Gmail API</li></ul>
         <p class="links">
           <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener">GitHub profile <svg aria-hidden="true"><use href="#i-external"/></svg></a>
         </p>
       </div>
       <dl class="features">
         <div>
-          <dt>Secure sign-in</dt>
-          <dd>Connects to Gmail using OAuth2.</dd>
+          <dt>Read-only sign-in</dt>
+          <dd>Connects to Gmail using OAuth2, with permission to read but not send.</dd>
         </div>
         <div>
-          <dt>AI summaries</dt>
-          <dd>Language models turn emails into short summaries.</dd>
+          <dt>Runs locally</dt>
+          <dd>A BART model from Hugging Face writes the summaries on your own machine, with no paid AI service.</dd>
         </div>
       </dl>
     </article>
@@ -567,20 +555,20 @@
     <article class="flagship" id="project-spotify" data-project tabindex="-1" aria-labelledby="project-spotify-name">
       <div class="flagship-intro">
         <h3 id="project-spotify-name">Spotify Music Recommender</h3>
-        <p class="flagship-lede">A machine learning system that recommends Spotify music based on what you listen to.</p>
+        <p class="flagship-lede">A notebook that recommends songs similar to one you choose, based on audio features such as energy and danceability.</p>
         <ul class="tags" aria-label="Built with"><li>Python</li><li>scikit-learn</li><li>Pandas</li><li>Spotify API</li></ul>
         <p class="links">
-          <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener">GitHub profile <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+          <a href="https://github.com/DanielWill-1/Music-Recommender" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a>
         </p>
       </div>
       <dl class="features">
         <div>
-          <dt>Personal recommendations</dt>
-          <dd>Built from your own listening preferences.</dd>
+          <dt>Four approaches</dt>
+          <dd>Content similarity, K-means clusters, PCA neighbours, and a hybrid that re-ranks by popularity.</dd>
         </div>
         <div>
           <dt>The toolkit</dt>
-          <dd>scikit-learn for the model, with pandas, NumPy and Matplotlib for the data.</dd>
+          <dd>scikit-learn for the models, with pandas, NumPy and Matplotlib for the data.</dd>
         </div>
       </dl>
     </article>
@@ -588,10 +576,10 @@
     <article class="flagship" id="project-fsa" data-project tabindex="-1" aria-labelledby="project-fsa-name">
       <div class="flagship-intro">
         <h3 id="project-fsa-name">FSA Simulator</h3>
-        <p class="flagship-lede">An interactive simulator for finite state automata.</p>
-        <ul class="tags" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <p class="flagship-lede">A web app for building, drawing and testing finite state automata.</p>
+        <ul class="tags" aria-label="Built with"><li>Python</li><li>Flask</li><li>Graphviz</li></ul>
         <p class="links">
-          <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener">GitHub profile <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+          <a href="https://github.com/DanielWill-1/finite-automata" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a>
         </p>
       </div>
       <dl class="features">
@@ -600,8 +588,8 @@
           <dd>Supports deterministic and nondeterministic automata.</dd>
         </div>
         <div>
-          <dt>See it move</dt>
-          <dd>State transitions are shown visually.</dd>
+          <dt>Draw it and test it</dt>
+          <dd>Draws the automaton with Graphviz and tells you whether an input string is accepted.</dd>
         </div>
       </dl>
     </article>
@@ -609,20 +597,24 @@
     <article class="flagship" id="project-stock" data-project tabindex="-1" aria-labelledby="project-stock-name">
       <div class="flagship-intro">
         <h3 id="project-stock-name">Stock Maintenance</h3>
-        <p class="flagship-lede">A system for keeping track of stock and products.</p>
-        <ul class="tags" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <p class="flagship-lede">An inventory system with a web interface and a command line.</p>
+        <ul class="tags" aria-label="Built with"><li>Node.js</li><li>Express</li><li>SQLite</li><li>JavaScript</li></ul>
         <p class="links">
-          <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener">GitHub profile <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+          <a href="https://github.com/DanielWill-1/Inventory-Maintance-System" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a>
         </p>
       </div>
       <dl class="features">
         <div>
-          <dt>Product tracking</dt>
-          <dd>Add, view, update and delete stock records.</dd>
+          <dt>Two ways in</dt>
+          <dd>The web app and the command line share the same logic and the same SQLite database.</dd>
         </div>
         <div>
-          <dt>Admin workflows</dt>
-          <dd>Tools for the person running the inventory.</dd>
+          <dt>Roles and approvals</dt>
+          <dd>Admins manage stock and users. Standard accounts raise approval requests and read reports.</dd>
+        </div>
+        <div>
+          <dt>Tested</dt>
+          <dd>Automated tests cover the API, sign-in, approvals, stock and reports.</dd>
         </div>
       </dl>
     </article>
@@ -633,7 +625,7 @@
   <ul class="project-grid">
     <li class="project">
       <h3><a class="project-pick" href="#project-hobbyistt">Hobbyistt</a></h3>
-      <p>Communities and events for hobbies. Co-founder.</p>
+      <p>Communities, events and ticketing. I co-founded it and lead development.</p>
       <ul class="tags"><li>React</li><li>TypeScript</li><li>Supabase</li><li>Firebase</li></ul>
       <p class="links"><a href="https://hobbyistt.com" target="_blank" rel="noopener" aria-label="Visit Hobbyistt">Visit site <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
     </li>
@@ -641,7 +633,7 @@
       <h3><a class="project-pick" href="#ghostledger">GhostLedger</a></h3>
       <p>A local-first personal finance platform.</p>
       <ul class="tags"><li>TypeScript</li><li>React</li><li>Express</li><li>SQLite</li></ul>
-      <p class="links"><a href="https://github.com/DanielWill-1/Finance-Expense-Tracker" target="_blank" rel="noopener" aria-label="Code for GhostLedger">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+      <p class="links"><a href="https://github.com/DanielWill-1/GhostLedger" target="_blank" rel="noopener" aria-label="Code for GhostLedger">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
     </li>
     <li class="project">
       <h3><a class="project-pick" href="#project-audentra">Audentra Voice Form</a></h3>
@@ -653,17 +645,17 @@
       <h3><a class="project-pick" href="#project-ghostlink">GhostLink</a></h3>
       <p>End-to-end encrypted, peer-to-peer chat.</p>
       <ul class="tags"><li>TypeScript</li><li>React</li><li>WebRTC</li><li>Web Crypto</li></ul>
-      <p class="links"><a href="https://github.com/DanielWill-1/QR-Encrypted-Chat-Room" target="_blank" rel="noopener" aria-label="Code for GhostLink">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+      <p class="links"><a href="https://github.com/DanielWill-1/GhostLink" target="_blank" rel="noopener" aria-label="Code for GhostLink">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
     </li>
     <li class="project">
-      <h3><a class="project-pick" href="#project-comic">Auto Comic Translator</a></h3>
+      <h3><a class="project-pick" href="#project-comic">Inkshift</a></h3>
       <p>Translates comics on your own machine.</p>
       <ul class="tags"><li>Python</li><li>FastAPI</li><li>PaddleOCR</li><li>MarianMT</li></ul>
-      <p class="links"><a href="https://github.com/DanielWill-1/auto-comic-translator" target="_blank" rel="noopener" aria-label="Code for Auto Comic Translator">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+      <p class="links"><a href="https://github.com/DanielWill-1/Inkshift" target="_blank" rel="noopener" aria-label="Code for Inkshift">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
     </li>
     <li class="project">
       <h3><a class="project-pick" href="#project-diabetes">Diabetes Prediction Pipeline</a></h3>
-      <p>A machine learning service, from training to deployment.</p>
+      <p>An MLOps learning project, from training to deployment.</p>
       <ul class="tags"><li>Python</li><li>FastAPI</li><li>Docker</li><li>Terraform</li></ul>
       <p class="links"><a href="https://github.com/DanielWill-1/End-to-End-Prediction-Pipeline-with-CI-CD--IaC--and-Automated-Model-Retraining" target="_blank" rel="noopener" aria-label="Code for Diabetes Prediction Pipeline">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
     </li>
@@ -673,27 +665,27 @@
   <ul class="project-grid" aria-labelledby="other-projects">
     <li class="project">
       <h4><a class="project-pick" href="#project-email">Email Summarization</a></h4>
-      <p>Privacy-focused email summaries.</p>
-      <ul class="tags"><li>Python</li><li>FastAPI</li><li>Gmail API</li><li>LLMs</li></ul>
+      <p>Gmail summaries from a local model.</p>
+      <ul class="tags"><li>Python</li><li>PyTorch</li><li>Hugging Face</li><li>Gmail API</li></ul>
       <p class="links"><a href="https://github.com/DanielWill-1" target="_blank" rel="noopener" aria-label="GitHub profile for Email Summarization">GitHub profile <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
     </li>
     <li class="project">
       <h4><a class="project-pick" href="#project-spotify">Spotify Music Recommender</a></h4>
-      <p>Music picked from your listening habits.</p>
+      <p>Finds songs that sound like one you pick.</p>
       <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Pandas</li><li>Spotify API</li></ul>
-      <p class="links"><a href="https://github.com/DanielWill-1" target="_blank" rel="noopener" aria-label="GitHub profile for Spotify Music Recommender">GitHub profile <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+      <p class="links"><a href="https://github.com/DanielWill-1/Music-Recommender" target="_blank" rel="noopener" aria-label="Code for Spotify Music Recommender">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
     </li>
     <li class="project">
       <h4><a class="project-pick" href="#project-fsa">FSA Simulator</a></h4>
-      <p>Watch finite automata run.</p>
-      <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-      <p class="links"><a href="https://github.com/DanielWill-1" target="_blank" rel="noopener" aria-label="GitHub profile for FSA Simulator">GitHub profile <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+      <p>Build, draw and test finite automata.</p>
+      <ul class="tags"><li>Python</li><li>Flask</li><li>Graphviz</li></ul>
+      <p class="links"><a href="https://github.com/DanielWill-1/finite-automata" target="_blank" rel="noopener" aria-label="Code for FSA Simulator">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
     </li>
     <li class="project">
       <h4><a class="project-pick" href="#project-stock">Stock Maintenance</a></h4>
-      <p>Inventory management with admin workflows.</p>
-      <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-      <p class="links"><a href="https://github.com/DanielWill-1" target="_blank" rel="noopener" aria-label="GitHub profile for Stock Maintenance">GitHub profile <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
+      <p>Inventory with roles, approvals and reports.</p>
+      <ul class="tags"><li>Node.js</li><li>Express</li><li>SQLite</li><li>JavaScript</li></ul>
+      <p class="links"><a href="https://github.com/DanielWill-1/Inventory-Maintance-System" target="_blank" rel="noopener" aria-label="Code for Stock Maintenance">Code <svg aria-hidden="true"><use href="#i-external"/></svg></a></p>
     </li>
     <li class="project-more">
       <a href="https://github.com/DanielWill-1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg> More on GitHub</a>
@@ -709,8 +701,14 @@
     <h2 id="writing-title">Writing</h2>
   </header>
 
-  <!-- Add new posts at the top of this list, and in blogs.html too -->
   <ul class="posts">
+    <!-- >>> ADD NEW POSTS HERE, newest first <<<
+         1. Copy blog1.html to a new file (blog2.html) and write the post there.
+         2. Copy the <li> below, paste it under this comment, and change the date, link, title and summary.
+         3. Add the same <li> to the list in blogs.html (titles there use <h2>). -->
+
+    <!-- Introductory post. Once a technical deep dive is listed above,
+         you can hide this one by changing <li> to <li hidden>. -->
     <li>
       <time datetime="2026-05-30">30 May 2026</time>
       <div>
@@ -728,14 +726,16 @@
      ===================================================================== -->
 <section class="section wrap contact" id="contact" aria-labelledby="contact-title">
   <h2 id="contact-title">Let’s talk</h2>
-  <p>If you’re working on medical imaging or explainable AI, or have a research position or role in mind, I’d be glad to hear from you.</p>
+  <p>Whether you’re hiring for backend or full-stack engineering roles, building an AI product, or working on medical imaging research, I’d be glad to hear from you.</p>
   <a class="email" href="mailto:danielwillson004@gmail.com">danielwillson004@<wbr>gmail.com</a>
   <ul class="contact-links">
     <li><a href="https://github.com/DanielWill-1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg> GitHub</a></li>
     <li><a href="https://scholar.google.com/citations?user=iRLOZa0AAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-scholar"/></svg> Google Scholar</a></li>
     <li><a href="https://www.linkedin.com/in/daniel-willson-76b17024b/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a></li>
     <li><a href="https://orcid.org/0009-0008-1379-8716" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-orcid"/></svg> ORCID</a></li>
+    <!-- arXiv: hidden because this address gives a 404. Put in the right one, then remove this comment.
     <li><a href="https://arxiv.org/a/danWill123" target="_blank" rel="noopener">arXiv <svg aria-hidden="true"><use href="#i-external"/></svg></a></li>
+    -->
   </ul>
 </section>
 
@@ -747,7 +747,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <p>© 2026 Daniel Willson Velladurai</p>
-    <p>Last updated <time datetime="2026-12-11">11 December 2026</time></p>
+    <p>Last updated <time datetime="2026-12-12">12 December 2026</time></p>
     <a href="#top">Back to top</a>
   </div>
 </footer>

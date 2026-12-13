@@ -853,7 +853,7 @@ main.page { min-height: calc(100vh - 11rem); }   /* keeps the footer at the bott
   .hero-actions .button { flex: 1 1 9rem; padding-inline: var(--s3); white-space: nowrap; }
 }
 
-/* Very narrow phones: drop the short CV button, the hero has "Download CV" */
+/* Very narrow phones: drop the short CV button, the hero has both PDF links */
 @media (max-width: 22rem) {
   .header-tools .button { display: none; }
 }

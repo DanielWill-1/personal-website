@@ -1,18 +1,14 @@
+# Tools and system files
 node_modules/
-_site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
-.bundle/
-vendor/
+__pycache__/
 .DS_Store
 *.log
-master.md
-prompt.md
-
-# CV copies that include a phone number: kept on this computer, never published
-archive/daniel_cv-with-phone.pdf
-archive/Daniel-Velladurai-CV.pdf
 /.claude
 /.impeccable
-PRODUCT.md
+
+# Private notes: kept on this computer, never published
+/archive/notes/
+
+# Old CVs and resumes, some with a phone number: never published
+/archive/*.pdf
+resume_one.pdf
